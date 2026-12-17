@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0">
 <title>Atlas Dunia PemuisiSenja</title>
 <style>
 :root{
@@ -61,40 +61,45 @@ section{padding:52px 40px;max-width:1000px;margin:0 auto}
 .sh .count{margin-left:auto;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
 p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
 
-/* KAD HALAMAN (RENDER PDF JADI GAMBAR) */
-.book-gallery{display:flex;flex-direction:column;gap:18px;margin-top:18px}
-.page-card{
-  background:linear-gradient(160deg,rgba(255,245,225,.035),rgba(15,12,24,.65));
-  border:1px solid var(--border);border-radius:14px;padding:12px;
-  text-align:center;
+/* PEMBACA 148 HALAMAN TAJAM + ZOOM */
+.book-toolbar{
+  display:flex;flex-direction:column;gap:10px;
+  background:rgba(22,17,34,.92);border:1px solid var(--border);
+  border-radius:14px;padding:12px;margin-bottom:14px;
 }
-.page-card .p-num{
-  font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
-  color:var(--amber);margin-bottom:8px;font-family:Georgia,serif;text-align:left;padding-left:6px;
+.book-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.book-btn{
+  background:rgba(232,166,76,.1);border:1px solid var(--gold);color:var(--amber2);
+  padding:8px 13px;border-radius:10px;font-size:.8rem;cursor:pointer;font-weight:600;text-decoration:none;
 }
-.page-card img{
-  width:100%;height:auto;display:block;border-radius:8px;
-  box-shadow:0 8px 24px rgba(0,0,0,.6);cursor:zoom-in;
-  background:#fff;
+.book-btn:disabled{opacity:.35;cursor:not-allowed}
+.book-btn.primary{background:linear-gradient(135deg,var(--amber),var(--crimson));color:#100b08;border:none}
+.book-page-input{
+  width:64px;text-align:center;background:#0d0a16;color:var(--amber2);
+  border:1px solid var(--border);border-radius:8px;padding:7px;font-size:.88rem;font-weight:700;
 }
-.page-placeholder{
-  width:100%;aspect-ratio:3/4;background:rgba(255,255,255,.03);
-  border-radius:8px;display:flex;align-items:center;justify-content:center;
-  color:var(--muted);font-size:.8rem;
+.book-status{font-size:.78rem;color:var(--muted)}
+.book-viewer{
+  position:relative;background:#191522;border:1px solid var(--border);
+  border-radius:16px;padding:10px;height:78vh;min-height:420px;
+  overflow:auto;-webkit-overflow-scrolling:touch;
+  display:block;text-align:center;
+  touch-action:pan-x pan-y;
 }
-.book-loading{color:var(--muted);font-size:.9rem;padding:20px 0;text-align:center}
-#scrollSentinel{height:40px}
-
-/* LIGHTBOX ZOOM */
-.lightbox{
-  position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:200;
-  display:none;align-items:center;justify-content:center;padding:12px;
+#pdfCanvas{
+  display:none;height:auto;background:#fff;
+  border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.75);
+  margin:0 auto;transition:width .2s ease, filter .2s ease;
 }
-.lightbox.open{display:flex}
-.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
-.lightbox-close{
-  position:absolute;top:14px;right:18px;color:#fff;font-size:2.2rem;
-  cursor:pointer;line-height:1;background:none;border:none;
+/* Mod gelap hanya aktif bila tekan butang */
+.book-viewer.dark-paper{background:#08070c}
+.book-viewer.dark-paper #pdfCanvas{
+  filter:invert(1) hue-rotate(180deg) contrast(1.15) brightness(1.05);
+}
+.book-msg{text-align:center;color:var(--muted);font-size:.9rem;padding:30px 16px}
+.book-progress{
+  position:sticky;bottom:0;left:0;height:3px;background:var(--amber);
+  width:0%;transition:width .2s;z-index:5;
 }
 
 /* POSTER EPIK */
@@ -169,7 +174,9 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   .char-info{padding:12px}
   .char-info h3{font-size:.95rem}
   .char-info p{font-size:.78rem}
-  .event,.man,.era,.page-card{padding:14px}
+  .event,.man,.era{padding:16px 14px}
+  .book-viewer{height:72vh;padding:6px}
+  .book-btn{padding:7px 10px;font-size:.74rem}
 }
 @media(max-width:460px){.char-grid{grid-template-columns:1fr}}
 </style>
@@ -183,7 +190,7 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
     <div class="brand-sub">Atlas Dunia</div>
   </div>
   <nav class="nav">
-    <a href="#bacaweb">📖 148 Halaman</a>
+    <a href="#bacaweb">📖 Baca 148 Hlm</a>
     <a href="#galeri">Galeri Karakter</a>
     <a href="#poster">Poster Epik</a>
     <a href="#tentang">Tentang</a>
@@ -212,14 +219,33 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
   <div class="div"><span>✦</span></div>
 
-  <!-- SEMUA 148 HALAMAN SEBAGAI KAD GAMBAR -->
+  <!-- PEMBACA 148 HALAMAN TAJAM -->
   <section id="bacaweb">
-    <div class="sh"><span class="roman">148</span><h2>Atlas Penuh — 148 Halaman</h2><span class="count" id="pageCountLabel">Memuat...</span></div>
-    <p class="lead">Skrol ke bawah — setiap halaman akan muncul automatik sebagai gambar. Tekan gambar untuk zoom.</p>
-    <div class="book-gallery" id="bookGallery">
-      <div class="book-loading">Menyediakan 148 halaman...</div>
+    <div class="sh"><span class="roman">148</span><h2>Baca Atlas Penuh Dalam Web</h2><span class="count">148 Halaman</span></div>
+    <p class="lead">Tulisan kini dirender pada resolusi tinggi. Tekan <strong>➕ Besar</strong> dan skrol untuk baca tulisan kecil, atau tekan <strong>🔄 Putar</strong> untuk skrin landskap.</p>
+
+    <div class="book-toolbar">
+      <div class="book-row">
+        <button class="book-btn" id="btnPrev">◀ Sebelum</button>
+        <input type="number" id="pageNum" class="book-page-input" min="1" value="1">
+        <span id="pageTotal" class="book-status">/ 148</span>
+        <button class="book-btn" id="btnNext">Seterusnya ▶</button>
+      </div>
+      <div class="book-row">
+        <button class="book-btn" id="btnZoomIn">➕ Besar</button>
+        <button class="book-btn" id="btnZoomOut">➖ Kecil</button>
+        <button class="book-btn" id="btnZoomFit">1x Muat</button>
+        <button class="book-btn" id="btnRotate">🔄 Putar</button>
+        <button class="book-btn" id="btnPaper">🌙 Mod Gelap</button>
+        <a class="book-btn" target="_blank" href="Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf">⬇ PDF Asal</a>
+      </div>
     </div>
-    <div id="scrollSentinel"></div>
+
+    <div class="book-viewer" id="bookViewer">
+      <div class="book-msg" id="bookMsg">Memuatkan dokumen 148 halaman...</div>
+      <canvas id="pdfCanvas"></canvas>
+      <div class="book-progress" id="bookProgress"></div>
+    </div>
   </section>
 
   <div class="div"><span>✦</span></div>
@@ -352,12 +378,6 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   </footer>
 </main>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose">×</button>
-  <img id="lightboxImg" src="" alt="">
-</div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 window.addEventListener('scroll',()=>{
@@ -376,100 +396,138 @@ for(let i=0;i<18;i++){
   sky.appendChild(e);
 }
 
-// Render PDF 148 halaman jadi kad gambar, auto-load bila skrol bawah
+// Pembaca PDF resolusi tinggi + zoom
 const pdfUrl = 'Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-const gallery = document.getElementById('bookGallery');
-const pageCountLabel = document.getElementById('pageCountLabel');
-const sentinel = document.getElementById('scrollSentinel');
+let pdfDoc = null, currentPage = 1, renderTask = null;
+let zoom = 1;          // 1 = muat lebar skrin
+let rotation = 0;      // 0, 90, 180, 270
 
-let pdfDoc = null;
-let nextPage = 1;
-const BATCH = 8;
-let loading = false;
+const canvas = document.getElementById('pdfCanvas');
+const ctx = canvas.getContext('2d');
+const msg = document.getElementById('bookMsg');
+const pageInput = document.getElementById('pageNum');
+const pageTotal = document.getElementById('pageTotal');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const btnZoomIn = document.getElementById('btnZoomIn');
+const btnZoomOut = document.getElementById('btnZoomOut');
+const btnZoomFit = document.getElementById('btnZoomFit');
+const btnRotate = document.getElementById('btnRotate');
+const btnPaper = document.getElementById('btnPaper');
+const viewer = document.getElementById('bookViewer');
+const prog = document.getElementById('bookProgress');
 
 pdfjsLib.getDocument(pdfUrl).promise.then(doc => {
   pdfDoc = doc;
-  pageCountLabel.textContent = doc.numPages + ' Halaman';
-  gallery.innerHTML = '';
-  autoLoad();
+  pageTotal.textContent = '/ ' + doc.numPages;
+  pageInput.max = doc.numPages;
+  msg.style.display = 'none';
+  canvas.style.display = 'block';
+  renderPage(1);
 }).catch(err => {
   console.error(err);
-  gallery.innerHTML = '<div class="book-loading">Gagal buka PDF. Pastikan fail PDF ada dalam repo.</div>';
+  msg.innerHTML = '<strong>Fail PDF tidak ditemui (404)</strong><br>Pastikan fail <code>' + pdfUrl + '</code> ada dalam repo <code>Atlas</code>.';
 });
 
-async function renderPageToImg(num){
-  const page = await pdfDoc.getPage(num);
-  const containerW = Math.min(900, Math.max(320, gallery.clientWidth));
-  const unscaled = page.getViewport({ scale: 1 });
-  const scale = (containerW / unscaled.width) * 1.4;
-  const viewport = page.getViewport({ scale });
+async function renderPage(num){
+  if(!pdfDoc) return;
+  if(renderTask){ try{ renderTask.cancel(); }catch(e){} }
 
-  const canvas = document.createElement('canvas');
+  prog.style.width = ((num / pdfDoc.numPages) * 100) + '%';
+  btnPrev.disabled = (num <= 1);
+  btnNext.disabled = (num >= pdfDoc.numPages);
+  pageInput.value = num;
+
+  const page = await pdfDoc.getPage(num);
+  const baseRotation = page.rotate || 0;
+  const totalRotation = (baseRotation + rotation) % 360;
+
+  const unscaled = page.getViewport({ scale: 1, rotation: totalRotation });
+
+  // Kira saiz paparan ikut lebar viewer
+  const viewerW = Math.max(280, viewer.clientWidth - 20);
+  const fitCssWidth = viewerW;
+
+  // Resolusi dalaman canvas dibuat tinggi supaya tajam bila dizoom
+  const dpr = window.devicePixelRatio || 2;
+  const targetPixelWidth = Math.min(2200, Math.max(1400, Math.round(fitCssWidth * Math.max(3, dpr * 1.5))));
+  const renderScale = targetPixelWidth / unscaled.width;
+
+  const viewport = page.getViewport({ scale: renderScale, rotation: totalRotation });
+
   canvas.width = viewport.width;
   canvas.height = viewport.height;
-  const ctx = canvas.getContext('2d');
-  await page.render({ canvasContext: ctx, viewport }).promise;
 
-  const img = document.createElement('img');
-  img.src = canvas.toDataURL('image/jpeg', 0.78);
-  img.alt = 'Halaman ' + num;
-  img.loading = 'lazy';
-  img.onclick = () => openLightbox(img.src);
-  return img;
+  // Saiz paparan di skrin ikut zoom
+  canvas.style.width = (fitCssWidth * zoom) + 'px';
+  canvas.style.height = 'auto';
+
+  try {
+    renderTask = page.render({ canvasContext: ctx, viewport });
+    await renderTask.promise;
+  } catch(e) {}
 }
 
-async function autoLoad(){
-  if(loading || !pdfDoc || nextPage > pdfDoc.numPages) return;
-  loading = true;
+function updateCanvasSizeOnly(){
+  if(!pdfDoc) return;
+  const viewerW = Math.max(280, viewer.clientWidth - 20);
+  canvas.style.width = (viewerW * zoom) + 'px';
+}
 
-  const end = Math.min(nextPage + BATCH - 1, pdfDoc.numPages);
-  for(let i = nextPage; i <= end; i++){
-    const card = document.createElement('article');
-    card.className = 'page-card';
-    card.innerHTML = '<div class="p-num">Halaman ' + i + '</div><div class="page-placeholder">Memuatkan halaman ' + i + '...</div>';
-    gallery.appendChild(card);
-
-    try {
-      const img = await renderPageToImg(i);
-      card.querySelector('.page-placeholder').replaceWith(img);
-    } catch(e) {
-      card.querySelector('.page-placeholder').textContent = 'Gagal render halaman ' + i;
-    }
+btnPrev.onclick = () => { if(pdfDoc && currentPage > 1){ currentPage--; renderPage(currentPage); } };
+btnNext.onclick = () => { if(pdfDoc && currentPage < pdfDoc.numPages){ currentPage++; renderPage(currentPage); } };
+pageInput.onchange = () => {
+  let val = parseInt(pageInput.value, 10);
+  if(pdfDoc && val >= 1 && val <= pdfDoc.numPages){
+    currentPage = val;
+    renderPage(currentPage);
   }
+};
 
-  nextPage = end + 1;
-  loading = false;
+btnZoomIn.onclick = () => {
+  zoom = Math.min(3.5, +(zoom + 0.5).toFixed(1));
+  updateCanvasSizeOnly();
+};
+btnZoomOut.onclick = () => {
+  zoom = Math.max(1, +(zoom - 0.5).toFixed(1));
+  updateCanvasSizeOnly();
+};
+btnZoomFit.onclick = () => {
+  zoom = 1;
+  updateCanvasSizeOnly();
+  viewer.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+};
+btnRotate.onclick = () => {
+  rotation = (rotation + 90) % 360;
+  renderPage(currentPage);
+};
+btnPaper.onclick = () => {
+  viewer.classList.toggle('dark-paper');
+  btnPaper.textContent = viewer.classList.contains('dark-paper') ? '☀️ Mod Kertas' : '🌙 Mod Gelap';
+};
 
-  // Kalau sentinel masih nampak (skrin besar), sambung batch seterusnya
-  setTimeout(() => {
-    const rect = sentinel.getBoundingClientRect();
-    if(rect.top < window.innerHeight + 600 && nextPage <= pdfDoc.numPages){
-      autoLoad();
-    }
-  }, 200);
-}
+// Swipe halaman bila zoom 1x sahaja
+let touchX = null, touchY = null;
+viewer.addEventListener('touchstart', e => {
+  if(e.touches.length === 1){
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  } else { touchX = null; }
+}, {passive:true});
 
-// Auto-load batch seterusnya bila dekat bawah
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) autoLoad();
-  });
-}, { rootMargin: '600px 0px' });
-io.observe(sentinel);
-
-// Lightbox zoom
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-const lightboxClose = document.getElementById('lightboxClose');
-
-function openLightbox(src){
-  lightboxImg.src = src;
-  lightbox.classList.add('open');
-}
-lightboxClose.onclick = () => lightbox.classList.remove('open');
-lightbox.onclick = (e) => { if(e.target === lightbox) lightbox.classList.remove('open'); };
+viewer.addEventListener('touchend', e => {
+  if(touchX === null || !pdfDoc || zoom > 1) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - touchX;
+  const dy = t.clientY - touchY;
+  if(Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy)*1.5){
+    if(dx < 0 && currentPage < pdfDoc.numPages){ currentPage++; renderPage(currentPage); }
+    if(dx > 0 && currentPage > 1){ currentPage--; renderPage(currentPage); }
+  }
+  touchX = null; touchY = null;
+}, {passive:true});
 </script>
 </body>
 </html>
