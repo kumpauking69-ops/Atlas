@@ -8,7 +8,8 @@
 :root{
   --bg:#07060b;--panel:rgba(255,255,255,.03);--border:rgba(240,179,94,.2);
   --amber:#e8a64c;--amber2:#ffdca8;--crimson:#b83243;--violet:#6f52b5;
-  --text:#ece6da;--muted:#9a92a2;--gold:rgba(232,166,76,.4)
+  --text:#ece6da;--muted:#9a92a2;--gold:rgba(232,166,76,.4);
+  --font-scale:1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -34,7 +35,7 @@ h1,h2,h3{font-family:Georgia,'Palatino Linotype',serif;font-weight:600}
 .sky{position:absolute;inset:0;pointer-events:none;z-index:0}
 .cover-content{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;max-width:680px}
 .hero-bird{
-  width:min(250px,62vw);border-radius:16px;
+  width:min(240px,60vw);border-radius:16px;
   border:1px solid rgba(240,179,94,.35);
   box-shadow:0 0 40px rgba(0,0,0,.85),0 0 28px rgba(232,166,76,.25);
   margin-bottom:18px;
@@ -61,45 +62,50 @@ section{padding:52px 40px;max-width:1000px;margin:0 auto}
 .sh .count{margin-left:auto;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
 p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
 
-/* PEMBACA 148 HALAMAN TAJAM + ZOOM */
-.book-toolbar{
+/* PEMBACA TEKS 148 HALAMAN */
+.reader-toolbar{
   display:flex;flex-direction:column;gap:10px;
   background:rgba(22,17,34,.92);border:1px solid var(--border);
-  border-radius:14px;padding:12px;margin-bottom:14px;
+  border-radius:14px;padding:12px;margin-bottom:16px;
 }
-.book-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.book-btn{
+.reader-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.r-btn{
   background:rgba(232,166,76,.1);border:1px solid var(--gold);color:var(--amber2);
-  padding:8px 13px;border-radius:10px;font-size:.8rem;cursor:pointer;font-weight:600;text-decoration:none;
+  padding:8px 13px;border-radius:10px;font-size:.8rem;cursor:pointer;font-weight:600;
 }
-.book-btn:disabled{opacity:.35;cursor:not-allowed}
-.book-btn.primary{background:linear-gradient(135deg,var(--amber),var(--crimson));color:#100b08;border:none}
-.book-page-input{
+.r-btn:hover{background:rgba(232,166,76,.2)}
+.r-search{
+  flex:1;min-width:150px;background:#0d0a16;color:var(--amber2);
+  border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.85rem;
+}
+.r-jump{
   width:64px;text-align:center;background:#0d0a16;color:var(--amber2);
-  border:1px solid var(--border);border-radius:8px;padding:7px;font-size:.88rem;font-weight:700;
+  border:1px solid var(--border);border-radius:8px;padding:7px;font-size:.85rem;
 }
-.book-status{font-size:.78rem;color:var(--muted)}
-.book-viewer{
-  position:relative;background:#191522;border:1px solid var(--border);
-  border-radius:16px;padding:10px;height:78vh;min-height:420px;
-  overflow:auto;-webkit-overflow-scrolling:touch;
-  display:block;text-align:center;
-  touch-action:pan-x pan-y;
+.book-text{display:flex;flex-direction:column;gap:14px}
+.page-card{
+  background:linear-gradient(160deg,rgba(255,245,225,.035),rgba(15,12,24,.7));
+  border:1px solid var(--border);
+  border-radius:14px;padding:20px 22px;
+  transition:background .25s, color .25s;
 }
-#pdfCanvas{
-  display:none;height:auto;background:#fff;
-  border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.75);
-  margin:0 auto;transition:width .2s ease, filter .2s ease;
+body.paper-mode .page-card{
+  background:#f6f0e4;color:#1e1712;border-color:#d6c3a1;
 }
-/* Mod gelap hanya aktif bila tekan butang */
-.book-viewer.dark-paper{background:#08070c}
-.book-viewer.dark-paper #pdfCanvas{
-  filter:invert(1) hue-rotate(180deg) contrast(1.15) brightness(1.05);
+body.paper-mode .page-card .p-num{color:#9a5b13}
+.page-card .p-num{
+  font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:8px;font-family:Georgia,serif;font-weight:700;
 }
-.book-msg{text-align:center;color:var(--muted);font-size:.9rem;padding:30px 16px}
-.book-progress{
-  position:sticky;bottom:0;left:0;height:3px;background:var(--amber);
-  width:0%;transition:width .2s;z-index:5;
+.page-card .p-body{
+  font-family:Georgia,'Palatino Linotype',serif;
+  font-size:calc(1rem * var(--font-scale));
+  line-height:1.85;white-space:pre-wrap;word-wrap:break-word;
+}
+.page-card.hidden{display:none}
+.book-loading{
+  color:var(--muted);font-size:.92rem;padding:24px;
+  text-align:center;border:1px dashed var(--border);border-radius:14px;
 }
 
 /* POSTER EPIK */
@@ -174,9 +180,7 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   .char-info{padding:12px}
   .char-info h3{font-size:.95rem}
   .char-info p{font-size:.78rem}
-  .event,.man,.era{padding:16px 14px}
-  .book-viewer{height:72vh;padding:6px}
-  .book-btn{padding:7px 10px;font-size:.74rem}
+  .event,.man,.era,.page-card{padding:16px 14px}
 }
 @media(max-width:460px){.char-grid{grid-template-columns:1fr}}
 </style>
@@ -190,7 +194,7 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
     <div class="brand-sub">Atlas Dunia</div>
   </div>
   <nav class="nav">
-    <a href="#bacaweb">📖 Baca 148 Hlm</a>
+    <a href="#bacaweb">📖 148 Halaman</a>
     <a href="#galeri">Galeri Karakter</a>
     <a href="#poster">Poster Epik</a>
     <a href="#tentang">Tentang</a>
@@ -219,32 +223,27 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
   <div class="div"><span>✦</span></div>
 
-  <!-- PEMBACA 148 HALAMAN TAJAM -->
+  <!-- SEMUA 148 HALAMAN TEKS -->
   <section id="bacaweb">
-    <div class="sh"><span class="roman">148</span><h2>Baca Atlas Penuh Dalam Web</h2><span class="count">148 Halaman</span></div>
-    <p class="lead">Tulisan kini dirender pada resolusi tinggi. Tekan <strong>➕ Besar</strong> dan skrol untuk baca tulisan kecil, atau tekan <strong>🔄 Putar</strong> untuk skrin landskap.</p>
+    <div class="sh"><span class="roman">148</span><h2>Atlas Penuh — 148 Halaman</h2><span class="count" id="pageCountLabel">Memuat...</span></div>
+    <p class="lead">Teks tajam dalam HTML. Guna <strong>A+</strong> untuk besarkan tulisan, kotak carian untuk cari nama, atau taip nombor halaman.</p>
 
-    <div class="book-toolbar">
-      <div class="book-row">
-        <button class="book-btn" id="btnPrev">◀ Sebelum</button>
-        <input type="number" id="pageNum" class="book-page-input" min="1" value="1">
-        <span id="pageTotal" class="book-status">/ 148</span>
-        <button class="book-btn" id="btnNext">Seterusnya ▶</button>
+    <div class="reader-toolbar">
+      <div class="reader-row">
+        <input class="r-search" id="searchBox" type="search" placeholder="Cari nama / tempat / hikayat...">
+        <input class="r-jump" id="jumpPage" type="number" min="1" placeholder="Hlm">
+        <button class="r-btn" id="btnJump">Pergi</button>
       </div>
-      <div class="book-row">
-        <button class="book-btn" id="btnZoomIn">➕ Besar</button>
-        <button class="book-btn" id="btnZoomOut">➖ Kecil</button>
-        <button class="book-btn" id="btnZoomFit">1x Muat</button>
-        <button class="book-btn" id="btnRotate">🔄 Putar</button>
-        <button class="book-btn" id="btnPaper">🌙 Mod Gelap</button>
-        <a class="book-btn" target="_blank" href="Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf">⬇ PDF Asal</a>
+      <div class="reader-row">
+        <button class="r-btn" id="fontMinus">A-</button>
+        <button class="r-btn" id="fontPlus">A+</button>
+        <button class="r-btn" id="btnTheme">☀️ Mod Kertas</button>
+        <button class="r-btn" id="btnReset">Reset</button>
       </div>
     </div>
 
-    <div class="book-viewer" id="bookViewer">
-      <div class="book-msg" id="bookMsg">Memuatkan dokumen 148 halaman...</div>
-      <canvas id="pdfCanvas"></canvas>
-      <div class="book-progress" id="bookProgress"></div>
+    <div class="book-text" id="bookText">
+      <div class="book-loading">Memuatkan fail Atlas.txt (148 halaman)...</div>
     </div>
   </section>
 
@@ -253,80 +252,16 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   <!-- GALERI KARAKTER -->
   <section id="galeri">
     <div class="sh"><span class="roman">9</span><h2>Galeri Karakter</h2></div>
-
     <div class="char-grid">
-      <div class="char-card">
-        <div class="char-gif-box"><img loading="lazy" src="Jentayu.gif" alt="Jentayu"></div>
-        <div class="char-info">
-          <h3>Jentayu</h3>
-          <div class="role">Dicipta dari Sejuk &amp; Seimbang</div>
-          <p>Burung agung yang menentang kesombongan Garuda; sayap sucinya gugur seperti embun demi menyelamatkan armada damai.</p>
-        </div>
-      </div>
-      <div class="char-card">
-        <div class="char-gif-box"><img loading="lazy" src="Garuda.gif" alt="Garuda"></div>
-        <div class="char-info">
-          <h3>Garuda Bersayap Tujuh</h3>
-          <div class="role">Penjaga Langit · Sombong</div>
-          <p>Bersumpah di hadapan Nabi Sulaiman menggagalkan perkahwinan putera Rom–China dengan bara dan ribut.</p>
-        </div>
-      </div>
-      <div class="char-card">
-        <div class="char-gif-box"><img loading="lazy" src="Nagalaut.gif" alt="Naga Purba Gunung Laut"></div>
-        <div class="char-info">
-          <h3>Naga Purba Gunung Laut</h3>
-          <div class="role">Penguasa Ombak &amp; Puncak</div>
-          <p>Naga gergasi berlingkar di puncak gunung batu sambil badai dan kapal layar Melayu melintas di bawah.</p>
-        </div>
-      </div>
-      <div class="char-card">
-        <div class="char-gif-box"><img loading="lazy" src="Giant.gif" alt="Mat Raya dan Mat Cincang"></div>
-        <div class="char-info">
-          <h3>Mat Raya &amp; Mat Cincang</h3>
-          <div class="role">Gergasi Langkawi · Menjadi Gunung</div>
-          <p>Beradu tenaga hingga urat dan daging mereka bertukar menjadi akar bumi dan gunung kerana fitnah makhluk bermata satu.</p>
-        </div>
-      </div>
-      <div class="char-card">
-        <div class="char-gif-box"><img loading="lazy" src="Kuda.gif" alt="Semberani"></div>
-        <div class="char-info">
-          <h3>Semberani</h3>
-          <div class="role">Kuda Putih Bersayap</div>
-          <p>Tinggal seekor selepas sayap semua semberani ditanggalkan; diwarisi Iskandar Zulkarnain, Raja Suran hingga Tok Rani di Perlis.</p>
-        </div>
-      </div>
-      <div class="char-card">
-        <div class="char-gif-box"><img loading="lazy" src="Puteri.gif" alt="Puteri Bunian"></div>
-        <div class="char-info">
-          <h3>Puteri Bunian / Mambang Sari</h3>
-          <div class="role">Penjaga Air &amp; Geliga Senja</div>
-          <p>Muncul bersama naga putih di tasik dan sungai; meletakkan sebutir geliga kecil yang memutar masa ribuan tahun dahulu.</p>
-        </div>
-      </div>
-      <div class="char-card">
-        <div class="char-gif-box"><img loading="lazy" src="Raja.gif" alt="Raja Bersiong"></div>
-        <div class="char-info">
-          <h3>Raja Bersiong</h3>
-          <div class="role">Waris Merong · Kedah</div>
-          <p>Ditawan nafsu hingga bertaring panjang; rakyat bangkit mengepung istana pada malam tujuh likur.</p>
-        </div>
-      </div>
-      <div class="char-card">
-        <div class="char-gif-box"><img loading="lazy" src="Merong.gif" alt="Merong Mahawangsa"></div>
-        <div class="char-info">
-          <h3>Merong Mahawangsa</h3>
-          <div class="role">Raja Rom · Pengasas Langkasuka</div>
-          <p>Memanah panah warisan ke langit lalu melahirkan Jentayu; bersama gergasi membina negeri Langkasuka.</p>
-        </div>
-      </div>
-      <div class="char-card">
-        <div class="char-gif-box"><img loading="lazy" src="NagaBW.gif" alt="Naga Hitam dan Naga Putih"></div>
-        <div class="char-info">
-          <h3>Naga Hitam &amp; Naga Putih</h3>
-          <div class="role">Gerhanapuri · Langit &amp; Laut</div>
-          <p>Naga hitam mengepung putera penunggang naga hijau; naga putih menyelamatkan puteri bunian di udara.</p>
-        </div>
-      </div>
+      <div class="char-card"><div class="char-gif-box"><img loading="lazy" src="Jentayu.gif" alt="Jentayu"></div><div class="char-info"><h3>Jentayu</h3><div class="role">Dicipta dari Sejuk &amp; Seimbang</div><p>Burung agung yang menentang kesombongan Garuda; sayap sucinya gugur seperti embun demi menyelamatkan armada damai.</p></div></div>
+      <div class="char-card"><div class="char-gif-box"><img loading="lazy" src="Garuda.gif" alt="Garuda"></div><div class="char-info"><h3>Garuda Bersayap Tujuh</h3><div class="role">Penjaga Langit · Sombong</div><p>Bersumpah di hadapan Nabi Sulaiman menggagalkan perkahwinan putera Rom–China dengan bara dan ribut.</p></div></div>
+      <div class="char-card"><div class="char-gif-box"><img loading="lazy" src="Nagalaut.gif" alt="Naga Purba Gunung Laut"></div><div class="char-info"><h3>Naga Purba Gunung Laut</h3><div class="role">Penguasa Ombak &amp; Puncak</div><p>Naga gergasi berlingkar di puncak gunung batu sambil badai dan kapal layar Melayu melintas di bawah.</p></div></div>
+      <div class="char-card"><div class="char-gif-box"><img loading="lazy" src="Giant.gif" alt="Mat Raya dan Mat Cincang"></div><div class="char-info"><h3>Mat Raya &amp; Mat Cincang</h3><div class="role">Gergasi Langkawi · Menjadi Gunung</div><p>Beradu tenaga hingga urat dan daging mereka bertukar menjadi akar bumi dan gunung kerana fitnah makhluk bermata satu.</p></div></div>
+      <div class="char-card"><div class="char-gif-box"><img loading="lazy" src="Kuda.gif" alt="Semberani"></div><div class="char-info"><h3>Semberani</h3><div class="role">Kuda Putih Bersayap</div><p>Tinggal seekor selepas sayap semua semberani ditanggalkan; diwarisi Iskandar Zulkarnain, Raja Suran hingga Tok Rani di Perlis.</p></div></div>
+      <div class="char-card"><div class="char-gif-box"><img loading="lazy" src="Puteri.gif" alt="Puteri Bunian"></div><div class="char-info"><h3>Puteri Bunian / Mambang Sari</h3><div class="role">Penjaga Air &amp; Geliga Senja</div><p>Muncul bersama naga putih di tasik dan sungai; meletakkan sebutir geliga kecil yang memutar masa ribuan tahun dahulu.</p></div></div>
+      <div class="char-card"><div class="char-gif-box"><img loading="lazy" src="Raja.gif" alt="Raja Bersiong"></div><div class="char-info"><h3>Raja Bersiong</h3><div class="role">Waris Merong · Kedah</div><p>Ditawan nafsu hingga bertaring panjang; rakyat bangkit mengepung istana pada malam tujuh likur.</p></div></div>
+      <div class="char-card"><div class="char-gif-box"><img loading="lazy" src="Merong.gif" alt="Merong Mahawangsa"></div><div class="char-info"><h3>Merong Mahawangsa</h3><div class="role">Raja Rom · Pengasas Langkasuka</div><p>Memanah panah warisan ke langit lalu melahirkan Jentayu; bersama gergasi membina negeri Langkasuka.</p></div></div>
+      <div class="char-card"><div class="char-gif-box"><img loading="lazy" src="NagaBW.gif" alt="Naga Hitam dan Naga Putih"></div><div class="char-info"><h3>Naga Hitam &amp; Naga Putih</h3><div class="role">Gerhanapuri · Langit &amp; Laut</div><p>Naga hitam mengepung putera penunggang naga hijau; naga putih menyelamatkan puteri bunian di udara.</p></div></div>
     </div>
   </section>
 
@@ -351,7 +286,6 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
   <div class="div"><span>✦</span></div>
 
-  <!-- KITAB I -->
   <section id="kitab1">
     <div class="sh"><span class="roman">I</span><h2>Zaman Purba</h2><span class="count">sebelum raja-raja turun</span></div>
     <div class="era">
@@ -362,14 +296,6 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
       <div class="eh"><span class="en">1.1</span><span class="et">Awal kejadian</span></div>
       <div class="eb">Jentayu dicipta <em>"dari sejuk dan seimbang"</em>, lambang sabar dan hikmah.</div>
     </div>
-    <div class="man">
-      <div class="tag">✦ Hikayat Penuh ✦</div>
-      <h3>Hikayat Jentayu Melawan Garuda</h3>
-      <div class="mm">Penceritaan semula hikayat/lagenda · disiarkan 17/04/25</div>
-      <p>Pada awal kejadian, sebelum bumi diberi batas, Allah mencipta Jentayu daripada sejuk dan seimbang: burung yang tenang dalam gerak tetapi tajam membaca maksud langit, dilatih dalam sunyi untuk mendengar tangisan yang tidak bersuara. Apabila manusia mula berlayar antara dua empayar besar, Rom dan China, membawa misi damai, Garuda yang sombong tidak mahu melihat kesatuan itu. <em>“Aku penjaga langit,”</em> katanya, <em>“tiada siapa bersatu tanpa izin kuasa.”</em> Dia turun dengan bara dan ribut hingga laut bergelora.</p>
-      <p>Jentayu melihat dari jauh dan tahu, jika tiada yang menahan, dunia akan hancur oleh kesombongan. Ketika Jentayu mendapat ruang untuk membunuh, dia menoleh: <em>“Jika aku menikam, aku menang. Tetapi jika aku reda, aku jadi saksi bahawa kasih itu pilihan yang lebih tinggi.”</em></p>
-      <p>Garuda tiada belas dan menikam dada Jentayu dengan paruhnya. Sayap suci itu gugur perlahan seperti embun meninggalkan pagi. Armada manusia terselamat dan laut kembali diam.</p>
-    </div>
   </section>
 
   <footer>
@@ -378,7 +304,6 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   </footer>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 window.addEventListener('scroll',()=>{
   const h=document.documentElement;
@@ -396,138 +321,103 @@ for(let i=0;i<18;i++){
   sky.appendChild(e);
 }
 
-// Pembaca PDF resolusi tinggi + zoom
-const pdfUrl = 'Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf';
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const bookText = document.getElementById('bookText');
+const pageCountLabel = document.getElementById('pageCountLabel');
+const searchBox = document.getElementById('searchBox');
+const jumpPage = document.getElementById('jumpPage');
+const btnJump = document.getElementById('btnJump');
+const fontPlus = document.getElementById('fontPlus');
+const fontMinus = document.getElementById('fontMinus');
+const btnTheme = document.getElementById('btnTheme');
+const btnReset = document.getElementById('btnReset');
 
-let pdfDoc = null, currentPage = 1, renderTask = null;
-let zoom = 1;          // 1 = muat lebar skrin
-let rotation = 0;      // 0, 90, 180, 270
+let fontScale = 1;
+const cardsData = [];
 
-const canvas = document.getElementById('pdfCanvas');
-const ctx = canvas.getContext('2d');
-const msg = document.getElementById('bookMsg');
-const pageInput = document.getElementById('pageNum');
-const pageTotal = document.getElementById('pageTotal');
-const btnPrev = document.getElementById('btnPrev');
-const btnNext = document.getElementById('btnNext');
-const btnZoomIn = document.getElementById('btnZoomIn');
-const btnZoomOut = document.getElementById('btnZoomOut');
-const btnZoomFit = document.getElementById('btnZoomFit');
-const btnRotate = document.getElementById('btnRotate');
-const btnPaper = document.getElementById('btnPaper');
-const viewer = document.getElementById('bookViewer');
-const prog = document.getElementById('bookProgress');
+fetch('Atlas.txt')
+  .then(res => {
+    if(!res.ok) throw new Error('Atlas.txt tidak dijumpai');
+    return res.text();
+  })
+  .then(raw => {
+    const parts = raw.split(/===\s*HALAMAN\s+(\d+)\s*===/i);
+    bookText.innerHTML = '';
 
-pdfjsLib.getDocument(pdfUrl).promise.then(doc => {
-  pdfDoc = doc;
-  pageTotal.textContent = '/ ' + doc.numPages;
-  pageInput.max = doc.numPages;
-  msg.style.display = 'none';
-  canvas.style.display = 'block';
-  renderPage(1);
-}).catch(err => {
-  console.error(err);
-  msg.innerHTML = '<strong>Fail PDF tidak ditemui (404)</strong><br>Pastikan fail <code>' + pdfUrl + '</code> ada dalam repo <code>Atlas</code>.';
+    let pages = [];
+    if(parts.length >= 3){
+      for(let i = 1; i < parts.length; i += 2){
+        const num = parseInt(parts[i], 10) || pages.length + 1;
+        const text = (parts[i+1] || '').trim();
+        pages.push({ num, text });
+      }
+    } else {
+      pages = [{ num: 1, text: raw.trim() }];
+    }
+
+    pageCountLabel.textContent = pages.length + ' Halaman';
+
+    pages.forEach(p => {
+      const card = document.createElement('article');
+      card.className = 'page-card';
+      card.id = 'hlm-' + p.num;
+      card.dataset.page = p.num;
+      card.dataset.text = (p.text || '').toLowerCase();
+      card.innerHTML = '<div class="p-num">Halaman ' + p.num + '</div><div class="p-body"></div>';
+      card.querySelector('.p-body').textContent = p.text || '[Halaman lukisan / tiada teks]';
+      bookText.appendChild(card);
+      cardsData.push(card);
+    });
+  })
+  .catch(err => {
+    console.error(err);
+    pageCountLabel.textContent = '0 Halaman';
+    bookText.innerHTML = '<div class="book-loading">Gagal muat <strong>Atlas.txt</strong>. Pastikan fail <code>Atlas.txt</code> sudah di-upload ke dalam repo <code>Atlas</code>.</div>';
+  });
+
+searchBox.addEventListener('input', () => {
+  const q = searchBox.value.trim().toLowerCase();
+  let visible = 0;
+  cardsData.forEach(card => {
+    if(!q || card.dataset.text.includes(q)){
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  pageCountLabel.textContent = q ? (visible + ' / ' + cardsData.length + ' Halaman') : (cardsData.length + ' Halaman');
 });
 
-async function renderPage(num){
-  if(!pdfDoc) return;
-  if(renderTask){ try{ renderTask.cancel(); }catch(e){} }
-
-  prog.style.width = ((num / pdfDoc.numPages) * 100) + '%';
-  btnPrev.disabled = (num <= 1);
-  btnNext.disabled = (num >= pdfDoc.numPages);
-  pageInput.value = num;
-
-  const page = await pdfDoc.getPage(num);
-  const baseRotation = page.rotate || 0;
-  const totalRotation = (baseRotation + rotation) % 360;
-
-  const unscaled = page.getViewport({ scale: 1, rotation: totalRotation });
-
-  // Kira saiz paparan ikut lebar viewer
-  const viewerW = Math.max(280, viewer.clientWidth - 20);
-  const fitCssWidth = viewerW;
-
-  // Resolusi dalaman canvas dibuat tinggi supaya tajam bila dizoom
-  const dpr = window.devicePixelRatio || 2;
-  const targetPixelWidth = Math.min(2200, Math.max(1400, Math.round(fitCssWidth * Math.max(3, dpr * 1.5))));
-  const renderScale = targetPixelWidth / unscaled.width;
-
-  const viewport = page.getViewport({ scale: renderScale, rotation: totalRotation });
-
-  canvas.width = viewport.width;
-  canvas.height = viewport.height;
-
-  // Saiz paparan di skrin ikut zoom
-  canvas.style.width = (fitCssWidth * zoom) + 'px';
-  canvas.style.height = 'auto';
-
-  try {
-    renderTask = page.render({ canvasContext: ctx, viewport });
-    await renderTask.promise;
-  } catch(e) {}
-}
-
-function updateCanvasSizeOnly(){
-  if(!pdfDoc) return;
-  const viewerW = Math.max(280, viewer.clientWidth - 20);
-  canvas.style.width = (viewerW * zoom) + 'px';
-}
-
-btnPrev.onclick = () => { if(pdfDoc && currentPage > 1){ currentPage--; renderPage(currentPage); } };
-btnNext.onclick = () => { if(pdfDoc && currentPage < pdfDoc.numPages){ currentPage++; renderPage(currentPage); } };
-pageInput.onchange = () => {
-  let val = parseInt(pageInput.value, 10);
-  if(pdfDoc && val >= 1 && val <= pdfDoc.numPages){
-    currentPage = val;
-    renderPage(currentPage);
+btnJump.onclick = () => {
+  const num = parseInt(jumpPage.value, 10);
+  if(!num || num < 1) return;
+  const target = document.getElementById('hlm-' + num);
+  if(target){
+    target.classList.remove('hidden');
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 };
 
-btnZoomIn.onclick = () => {
-  zoom = Math.min(3.5, +(zoom + 0.5).toFixed(1));
-  updateCanvasSizeOnly();
+fontPlus.onclick = () => {
+  fontScale = Math.min(1.8, +(fontScale + 0.1).toFixed(2));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
 };
-btnZoomOut.onclick = () => {
-  zoom = Math.max(1, +(zoom - 0.5).toFixed(1));
-  updateCanvasSizeOnly();
-};
-btnZoomFit.onclick = () => {
-  zoom = 1;
-  updateCanvasSizeOnly();
-  viewer.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-};
-btnRotate.onclick = () => {
-  rotation = (rotation + 90) % 360;
-  renderPage(currentPage);
-};
-btnPaper.onclick = () => {
-  viewer.classList.toggle('dark-paper');
-  btnPaper.textContent = viewer.classList.contains('dark-paper') ? '☀️ Mod Kertas' : '🌙 Mod Gelap';
+fontMinus.onclick = () => {
+  fontScale = Math.max(0.75, +(fontScale - 0.1).toFixed(2));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
 };
 
-// Swipe halaman bila zoom 1x sahaja
-let touchX = null, touchY = null;
-viewer.addEventListener('touchstart', e => {
-  if(e.touches.length === 1){
-    touchX = e.touches[0].clientX;
-    touchY = e.touches[0].clientY;
-  } else { touchX = null; }
-}, {passive:true});
+btnTheme.onclick = () => {
+  document.body.classList.toggle('paper-mode');
+  btnTheme.textContent = document.body.classList.contains('paper-mode') ? '🌙 Mod Gelap' : '☀️ Mod Kertas';
+};
 
-viewer.addEventListener('touchend', e => {
-  if(touchX === null || !pdfDoc || zoom > 1) return;
-  const t = e.changedTouches[0];
-  const dx = t.clientX - touchX;
-  const dy = t.clientY - touchY;
-  if(Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy)*1.5){
-    if(dx < 0 && currentPage < pdfDoc.numPages){ currentPage++; renderPage(currentPage); }
-    if(dx > 0 && currentPage > 1){ currentPage--; renderPage(currentPage); }
-  }
-  touchX = null; touchY = null;
-}, {passive:true});
+btnReset.onclick = () => {
+  searchBox.value = '';
+  jumpPage.value = '';
+  cardsData.forEach(c => c.classList.remove('hidden'));
+  pageCountLabel.textContent = cardsData.length + ' Halaman';
+};
 </script>
 </body>
 </html>
