@@ -736,6 +736,34 @@
 
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
-
+<style>
+@media (max-width:900px){
+  .sidebar{
+    padding:10px 14px;
+    position:sticky;
+    top:0;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    overflow-x:auto;
+    white-space:nowrap;
+    height:54px;
+  }
+  .brand{margin:0;font-size:0.8rem;letter-spacing:1.5px}
+  .brand-sub{display:none}
+  .nav-title{display:none}
+  .nav{display:flex;flex-wrap:nowrap;gap:6px}
+  .nav a{
+    padding:5px 10px;
+    font-size:0.75rem;
+    border-left:none;
+    border-bottom:2px solid transparent;
+    border-radius:6px;
+  }
+  .cover{min-height:calc(100vh - 54px);padding:40px 20px}
+  .ornament{width:130px;height:130px;margin-bottom:12px}
+}
+</style>
 </body>
 </html>
