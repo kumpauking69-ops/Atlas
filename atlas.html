@@ -47,19 +47,56 @@ h1,h2,h3{font-family:Georgia,'Palatino Linotype',serif;font-weight:600}
 .meta{margin-top:18px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 .meta span{color:var(--amber)}
 .btn-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
-.btn{padding:11px 22px;border:1px solid var(--gold);border-radius:24px;color:var(--amber2);text-decoration:none;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(232,166,76,.06);transition:.25s}
+.btn{padding:11px 22px;border:1px solid var(--gold);border-radius:24px;color:var(--amber2);text-decoration:none;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(232,166,76,.06);transition:.25s;cursor:pointer}
 .btn:hover{background:rgba(232,166,76,.16);transform:translateY(-2px)}
 .btn.solid{background:linear-gradient(135deg,var(--amber),var(--crimson));color:#100b08;border:none;font-weight:700}
 
 .ember{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--amber2);box-shadow:0 0 8px var(--amber);opacity:.7;animation:rise linear infinite}
 @keyframes rise{0%{transform:translateY(15px);opacity:0}20%{opacity:.8}100%{transform:translateY(-95vh);opacity:0}}
 
-section{padding:52px 40px;max-width:980px;margin:0 auto}
+section{padding:52px 40px;max-width:1000px;margin:0 auto}
 .sh{display:flex;align-items:baseline;gap:12px;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .sh .roman{font-family:Georgia,serif;font-size:1.9rem;color:var(--amber);line-height:1}
 .sh h2{font-size:1.45rem}
 .sh .count{margin-left:auto;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
 p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
+
+/* PEMBACA 148 HALAMAN DALAM WEB (PDF.JS) */
+.book-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px;background:rgba(22,17,34,.9);border:1px solid var(--border);
+  border-radius:14px;padding:12px 14px;margin-bottom:14px;
+}
+.book-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.book-btn{
+  background:rgba(232,166,76,.1);border:1px solid var(--gold);color:var(--amber2);
+  padding:7px 13px;border-radius:10px;font-size:.8rem;cursor:pointer;font-weight:600;text-decoration:none;
+}
+.book-btn:disabled{opacity:.35;cursor:not-allowed}
+.book-page-input{
+  width:64px;text-align:center;background:#0d0a16;color:var(--amber2);
+  border:1px solid var(--border);border-radius:8px;padding:6px;font-size:.85rem;
+}
+.book-status{font-size:.78rem;color:var(--muted)}
+.book-viewer{
+  position:relative;background:#0d0a16;border:1px solid var(--border);
+  border-radius:16px;padding:14px;min-height:420px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#pdfCanvas{
+  max-width:100%;height:auto;display:none;
+  border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.75);
+  background:#fff;transition:filter .25s ease;
+}
+.book-viewer.dark-paper #pdfCanvas{
+  filter:invert(1) sepia(.25) contrast(1.05) brightness(.92);
+}
+.book-msg{text-align:center;color:var(--muted);font-size:.9rem;padding:30px 16px}
+.book-progress{
+  position:absolute;bottom:0;left:0;height:3px;background:var(--amber);
+  width:0%;transition:width .2s;
+}
 
 /* POSTER EPIK */
 .poster-wrap{
@@ -79,12 +116,9 @@ p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
   animation:glowPulse 4s ease-in-out infinite;
 }
 @keyframes glowPulse{0%,100%{opacity:.35}50%{opacity:.8}}
-.poster-cap{
-  text-align:center;font-size:.82rem;color:var(--muted);
-  margin-top:12px;font-style:italic;
-}
+.poster-cap{text-align:center;font-size:.82rem;color:var(--muted);margin-top:12px;font-style:italic}
 
-/* GALERI DENGAN POTONGAN CSS DARI GRID 3x3 */
+/* GALERI 9 KARAKTER */
 .char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:20px}
 .char-card{
   background:linear-gradient(180deg,rgba(22,17,34,.85),rgba(9,7,15,.96));
@@ -92,35 +126,17 @@ p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
   box-shadow:0 10px 30px rgba(0,0,0,.55);transition:.3s;
 }
 .char-card:hover{border-color:var(--amber);transform:translateY(-4px)}
-.char-img{
-  aspect-ratio:1/1;width:100%;
-  background-image:url('Grid.png');
-  background-size:310% 310%;
-  background-repeat:no-repeat;
-  transition:background-size .5s ease,filter .5s ease;
-  filter:contrast(1.05);
-}
-.char-card:hover .char-img{
-  background-size:322% 322%;
-  filter:contrast(1.15) brightness(1.08);
-}
-/* 9 posisi grid 3x3 */
-.pos-1{background-position:0% 0%}
-.pos-2{background-position:50% 0%}
-.pos-3{background-position:100% 0%}
-.pos-4{background-position:0% 50%}
-.pos-5{background-position:50% 50%}
-.pos-6{background-position:100% 50%}
-.pos-7{background-position:0% 100%}
-.pos-8{background-position:50% 100%}
-.pos-9{background-position:100% 100%}
-
 .char-gif-box{
   aspect-ratio:1/1;width:100%;overflow:hidden;background:#0d0a16;
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:center;justify-content:center;position:relative;
 }
-.char-gif-box img{width:100%;height:100%;object-fit:cover;display:block}
-
+.char-gif-box img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .5s ease;
+}
+.char-card:hover .char-gif-box img{
+  transform:scale(1.06);filter:brightness(1.08);
+}
 .char-info{padding:16px 18px}
 .char-info h3{font-size:1.12rem;color:var(--amber2);margin-bottom:4px}
 .char-info .role{font-size:.68rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--crimson);margin-bottom:8px}
@@ -129,12 +145,6 @@ p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
 .era{background:linear-gradient(120deg,rgba(232,166,76,.09),rgba(111,82,181,.09));border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 14px 14px 0;padding:18px 20px;margin-bottom:22px}
 .era h3{color:var(--amber2);font-size:1rem;margin-bottom:6px}
 .era p{font-size:.9rem;opacity:.9;margin-bottom:8px}
-.grid12{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
-.kcard{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
-.kcard.active{border-color:var(--amber);background:linear-gradient(135deg,rgba(232,166,76,.14),rgba(111,82,181,.08))}
-.kcard .r{font-family:Georgia,serif;font-size:1.15rem;color:var(--amber)}
-.kcard .n{font-size:.8rem;margin-top:3px}
-.kcard .c{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:5px}
 .event{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:16px;position:relative;overflow:hidden}
 .event::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--crimson));opacity:.6}
 .eh{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:6px}
@@ -147,10 +157,6 @@ p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
 .man .mm{font-size:.72rem;color:var(--muted);margin-bottom:14px;font-style:italic}
 .man p{font-family:Georgia,serif;font-size:.97rem;line-height:1.8;margin-bottom:11px;opacity:.95}
 .man p:last-child{margin-bottom:0}
-.pdf-box{background:rgba(232,166,76,.05);border:1px solid var(--gold);border-radius:16px;padding:22px;text-align:center;margin:20px 0}
-.pdf-box h3{color:var(--amber2);font-size:1.12rem;margin-bottom:8px}
-.pdf-box p{font-size:.86rem;color:var(--muted);margin-bottom:16px}
-.pdf-frame{width:100%;height:80vh;border:1px solid var(--border);border-radius:12px;background:#0d0a16;margin-top:14px}
 .div{display:flex;align-items:center;justify-content:center;margin:28px 0;color:var(--amber);opacity:.45}
 .div::before,.div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .div span{padding:0 14px}
@@ -165,14 +171,15 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   .nav{display:flex;gap:5px}
   .nav a{padding:5px 9px;font-size:.72rem;border-left:none;border-radius:6px;flex-shrink:0}
   .main{margin-left:0}
-  section{padding:36px 16px}
+  section{padding:36px 14px}
   .cover{min-height:calc(100vh - 48px);padding:32px 16px}
   .char-grid{grid-template-columns:1fr 1fr;gap:12px}
   .char-info{padding:12px}
   .char-info h3{font-size:.95rem}
   .char-info p{font-size:.78rem}
-  .event,.man,.era,.pdf-box{padding:16px 14px}
-  .pdf-frame{height:65vh}
+  .event,.man,.era{padding:16px 14px}
+  .book-toolbar{padding:10px}
+  .book-viewer{padding:8px}
 }
 @media(max-width:460px){.char-grid{grid-template-columns:1fr}}
 </style>
@@ -186,10 +193,10 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
     <div class="brand-sub">Atlas Dunia</div>
   </div>
   <nav class="nav">
-    <a href="#tentang">Tentang</a>
-    <a href="#poster">Poster Epik</a>
+    <a href="#bacaweb">📖 Baca 148 Hlm</a>
     <a href="#galeri">9 Karakter</a>
-    <a href="#pdfpenuh">PDF 148 Hlm</a>
+    <a href="#poster">Poster Epik</a>
+    <a href="#tentang">Tentang</a>
     <a href="#kitab1">I · Zaman Purba</a>
   </nav>
 </aside>
@@ -207,16 +214,128 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
       <p class="sub">Dua belas kitab hikayat · Kitab Kaum · Hikayat Tahun · salasilah · alam dan makhluk · pusaka · indeks nama</p>
       <div class="meta"><span>115</span> peristiwa · <span>12</span> kitab · <span>133</span> kisah · 16 Disember 2026</div>
       <div class="btn-wrap">
-        <a href="#galeri" class="btn solid">✦ 9 Karakter Hikayat</a>
-        <a href="#pdfpenuh" class="btn">📖 PDF 148 Halaman</a>
+        <a href="#bacaweb" class="btn solid">📖 Baca 148 Halaman Dalam Web</a>
+        <a href="#galeri" class="btn">✦ 9 Karakter Hikayat</a>
       </div>
     </div>
   </div>
 
-  <section id="tentang">
-    <div class="sh"><span class="roman">∞</span><h2>Tentang Atlas Ini</h2></div>
-    <p class="lead"><strong>Atlas Dunia PemuisiSenja</strong> — garis masa, watak, salasilah, alam, makhluk, pusaka, musuh dan kisah.</p>
-    <p class="lead">Dunia hikayat yang diceritakan <strong style="color:var(--amber2)">PemuisiSenja</strong>, daripada zaman makhluk purba sebelum raja-raja turun, hingga para waris di zaman menara mencakar langit.</p>
+  <div class="div"><span>✦</span></div>
+
+  <!-- PEMBACA 148 HALAMAN DALAM WEB -->
+  <section id="bacaweb">
+    <div class="sh"><span class="roman">148</span><h2>Baca Atlas Penuh Dalam Web</h2><span class="count">148 Halaman</span></div>
+    <p class="lead">Semua halaman asal dipaparkan terus dalam webpage. Guna butang, taip nombor halaman, atau swipe kiri/kanan.</p>
+
+    <div class="book-toolbar">
+      <div class="book-nav">
+        <button class="book-btn" id="btnPrev">◀ Sebelum</button>
+        <input type="number" id="pageNum" class="book-page-input" min="1" value="1">
+        <span id="pageTotal" class="book-status">/ 148</span>
+        <button class="book-btn" id="btnNext">Seterusnya ▶</button>
+      </div>
+      <div class="book-nav">
+        <button class="book-btn" id="btnPaper">🌙 Mod Gelap</button>
+        <a class="book-btn" target="_blank" href="Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf">⬇ PDF Asal</a>
+      </div>
+    </div>
+
+    <div class="book-viewer" id="bookViewer">
+      <div class="book-msg" id="bookMsg">Memuatkan dokumen 148 halaman...</div>
+      <canvas id="pdfCanvas"></canvas>
+      <div class="book-progress" id="bookProgress"></div>
+    </div>
+  </section>
+
+  <div class="div"><span>✦</span></div>
+
+  <!-- GALERI 9 KARAKTER -->
+  <section id="galeri">
+    <div class="sh"><span class="roman">9</span><h2>Galeri Karakter Hikayat</h2><span class="count">Animasi + Ukiran</span></div>
+    <p class="lead">Lapan karakter bergerak dengan GIF penuh; Garuda menggunakan lukisan ukiran PNG.</p>
+
+    <div class="char-grid">
+      <div class="char-card">
+        <div class="char-gif-box"><img loading="lazy" src="Jentayu.gif" alt="Jentayu"></div>
+        <div class="char-info">
+          <h3>Jentayu</h3>
+          <div class="role">Dicipta dari Sejuk &amp; Seimbang</div>
+          <p>Burung agung yang menentang kesombongan Garuda; sayap sucinya gugur seperti embun demi menyelamatkan armada damai.</p>
+        </div>
+      </div>
+
+      <div class="char-card">
+        <div class="char-gif-box"><img loading="lazy" src="Garuda.png" alt="Garuda"></div>
+        <div class="char-info">
+          <h3>Garuda Bersayap Tujuh</h3>
+          <div class="role">Penjaga Langit · Sombong</div>
+          <p>Bersumpah di hadapan Nabi Sulaiman menggagalkan perkahwinan putera Rom–China dengan bara dan ribut.</p>
+        </div>
+      </div>
+
+      <div class="char-card">
+        <div class="char-gif-box"><img loading="lazy" src="Nagalaut.gif" alt="Naga Purba Gunung Laut"></div>
+        <div class="char-info">
+          <h3>Naga Purba Gunung Laut</h3>
+          <div class="role">Penguasa Ombak &amp; Puncak</div>
+          <p>Naga gergasi berlingkar di puncak gunung batu sambil badai dan kapal layar Melayu melintas di bawah.</p>
+        </div>
+      </div>
+
+      <div class="char-card">
+        <div class="char-gif-box"><img loading="lazy" src="Giant.gif" alt="Mat Raya dan Mat Cincang"></div>
+        <div class="char-info">
+          <h3>Mat Raya &amp; Mat Cincang</h3>
+          <div class="role">Gergasi Langkawi · Menjadi Gunung</div>
+          <p>Beradu tenaga hingga urat dan daging mereka bertukar menjadi akar bumi dan gunung kerana fitnah makhluk bermata satu.</p>
+        </div>
+      </div>
+
+      <div class="char-card">
+        <div class="char-gif-box"><img loading="lazy" src="Kuda.gif" alt="Semberani"></div>
+        <div class="char-info">
+          <h3>Semberani</h3>
+          <div class="role">Kuda Putih Bersayap</div>
+          <p>Tinggal seekor selepas sayap semua semberani ditanggalkan; diwarisi Iskandar Zulkarnain, Raja Suran hingga Tok Rani di Perlis.</p>
+        </div>
+      </div>
+
+      <div class="char-card">
+        <div class="char-gif-box"><img loading="lazy" src="Puteri.gif" alt="Puteri Bunian"></div>
+        <div class="char-info">
+          <h3>Puteri Bunian / Mambang Sari</h3>
+          <div class="role">Penjaga Air &amp; Geliga Senja</div>
+          <p>Muncul bersama naga putih di tasik dan sungai; meletakkan sebutir geliga kecil yang memutar masa ribuan tahun dahulu.</p>
+        </div>
+      </div>
+
+      <div class="char-card">
+        <div class="char-gif-box"><img loading="lazy" src="Raja.gif" alt="Raja Bersiong"></div>
+        <div class="char-info">
+          <h3>Raja Bersiong</h3>
+          <div class="role">Waris Merong · Kedah</div>
+          <p>Ditawan nafsu hingga bertaring panjang; rakyat bangkit mengepung istana pada malam tujuh likur.</p>
+        </div>
+      </div>
+
+      <div class="char-card">
+        <div class="char-gif-box"><img loading="lazy" src="Merong.gif" alt="Merong Mahawangsa"></div>
+        <div class="char-info">
+          <h3>Merong Mahawangsa</h3>
+          <div class="role">Raja Rom · Pengasas Langkasuka</div>
+          <p>Memanah panah warisan ke langit lalu melahirkan Jentayu; bersama gergasi membina negeri Langkasuka.</p>
+        </div>
+      </div>
+
+      <div class="char-card">
+        <div class="char-gif-box"><img loading="lazy" src="NagaBW.gif" alt="Naga Hitam dan Naga Putih"></div>
+        <div class="char-info">
+          <h3>Naga Hitam &amp; Naga Putih</h3>
+          <div class="role">Gerhanapuri · Langit &amp; Laut</div>
+          <p>Naga hitam mengepung putera penunggang naga hijau; naga putih menyelamatkan puteri bunian di udara.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="div"><span>✦</span></div>
@@ -233,120 +352,10 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
   <div class="div"><span>✦</span></div>
 
-  <!-- GALERI 9 KARAKTER -->
-  <section id="galeri">
-    <div class="sh"><span class="roman">9</span><h2>Galeri Karakter Hikayat</h2><span class="count">Animasi + Ukiran</span></div>
-    <p class="lead">Jentayu bergerak dengan GIF penuh; 8 karakter lain dipotong terus daripada papan ukiran 3×3 kau.</p>
-
-    <div class="char-grid">
-
-      <!-- 1 JENTAYU GIF -->
-      <div class="char-card">
-        <div class="char-gif-box"><img src="Jentayu.gif" alt="Jentayu"></div>
-        <div class="char-info">
-          <h3>Jentayu</h3>
-          <div class="role">Dicipta dari Sejuk &amp; Seimbang</div>
-          <p>Burung agung yang menentang kesombongan Garuda; sayap sucinya gugur seperti embun demi menyelamatkan armada damai.</p>
-        </div>
-      </div>
-
-      <!-- 2 GARUDA -->
-      <div class="char-card">
-        <div class="char-img pos-2"></div>
-        <div class="char-info">
-          <h3>Garuda Bersayap Tujuh</h3>
-          <div class="role">Penjaga Langit · Sombong</div>
-          <p>Bersumpah di hadapan Nabi Sulaiman menggagalkan perkahwinan putera Rom–China dengan bara dan ribut.</p>
-        </div>
-      </div>
-
-      <!-- 3 NAGA PURBA -->
-      <div class="char-card">
-        <div class="char-img pos-3"></div>
-        <div class="char-info">
-          <h3>Naga Purba Gunung Laut</h3>
-          <div class="role">Penguasa Ombak &amp; Puncak</div>
-          <p>Naga gergasi berlingkar di puncak gunung batu sambil badai dan kapal layar Melayu melintas di bawah.</p>
-        </div>
-      </div>
-
-      <!-- 4 MAT RAYA & CINCANG -->
-      <div class="char-card">
-        <div class="char-img pos-4"></div>
-        <div class="char-info">
-          <h3>Mat Raya &amp; Mat Cincang</h3>
-          <div class="role">Gergasi Langkawi · Menjadi Gunung</div>
-          <p>Beradu tenaga hingga urat dan daging mereka bertukar menjadi akar bumi dan gunung kerana fitnah makhluk bermata satu.</p>
-        </div>
-      </div>
-
-      <!-- 5 SEMBERANI -->
-      <div class="char-card">
-        <div class="char-img pos-5"></div>
-        <div class="char-info">
-          <h3>Semberani</h3>
-          <div class="role">Kuda Putih Bersayap</div>
-          <p>Tinggal seekor selepas sayap semua semberani ditanggalkan; diwarisi Iskandar Zulkarnain, Raja Suran hingga Tok Rani di Perlis.</p>
-        </div>
-      </div>
-
-      <!-- 6 PUTERI BUNIAN -->
-      <div class="char-card">
-        <div class="char-img pos-6"></div>
-        <div class="char-info">
-          <h3>Puteri Bunian / Mambang Sari</h3>
-          <div class="role">Penjaga Air &amp; Geliga Senja</div>
-          <p>Muncul bersama naga putih di tasik dan sungai; meletakkan sebutir geliga kecil yang memutar masa ribuan tahun dahulu.</p>
-        </div>
-      </div>
-
-      <!-- 7 RAJA BERSIONG -->
-      <div class="char-card">
-        <div class="char-img pos-7"></div>
-        <div class="char-info">
-          <h3>Raja Bersiong</h3>
-          <div class="role">Waris Merong · Kedah</div>
-          <p>Ditawan nafsu hingga bertaring panjang; rakyat bangkit mengepung istana pada malam tujuh likur.</p>
-        </div>
-      </div>
-
-      <!-- 8 MERONG MAHAWANGSA -->
-      <div class="char-card">
-        <div class="char-img pos-8"></div>
-        <div class="char-info">
-          <h3>Merong Mahawangsa</h3>
-          <div class="role">Raja Rom · Pengasas Langkasuka</div>
-          <p>Memanah panah warisan ke langit lalu melahirkan Jentayu; bersama gergasi membina negeri Langkasuka.</p>
-        </div>
-      </div>
-
-      <!-- 9 NAGA HITAM & PUTIH -->
-      <div class="char-card">
-        <div class="char-img pos-9"></div>
-        <div class="char-info">
-          <h3>Naga Hitam &amp; Naga Putih</h3>
-          <div class="role">Gerhanapuri · Langit &amp; Laut</div>
-          <p>Naga hitam mengepung putera penunggang naga hijau; naga putih menyelamatkan puteri bunian di udara.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="div"><span>✦</span></div>
-
-  <!-- PDF -->
-  <section id="pdfpenuh">
-    <div class="sh"><span class="roman">148</span><h2>Dokumen Penuh (PDF)</h2><span class="count">148 halaman</span></div>
-    <div class="pdf-box">
-      <h3>Atlas Dunia PemuisiSenja — Hikayat 1–148</h3>
-      <p>Semua 148 halaman asal termasuk lukisan, peta, kitab II–XII, Kitab Kaum &amp; Lampiran.</p>
-      <div class="btn-wrap">
-        <a class="btn solid" target="_blank" href="Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf">📖 Buka PDF Penuh</a>
-        <a class="btn" target="_blank" href="Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf">⬇ Muat Turun</a>
-      </div>
-    </div>
-    <iframe class="pdf-frame" src="Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf" title="Atlas PDF"></iframe>
+  <section id="tentang">
+    <div class="sh"><span class="roman">∞</span><h2>Tentang Atlas Ini</h2></div>
+    <p class="lead"><strong>Atlas Dunia PemuisiSenja</strong> — garis masa, watak, salasilah, alam, makhluk, pusaka, musuh dan kisah.</p>
+    <p class="lead">Dunia hikayat yang diceritakan <strong style="color:var(--amber2)">PemuisiSenja</strong>, daripada zaman makhluk purba sebelum raja-raja turun, hingga para waris di zaman menara mencakar langit.</p>
   </section>
 
   <div class="div"><span>✦</span></div>
@@ -380,11 +389,13 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   </footer>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 window.addEventListener('scroll',()=>{
   const h=document.documentElement;
   document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
 });
+
 const sky=document.getElementById('sky');
 for(let i=0;i<18;i++){
   const e=document.createElement('span');
@@ -395,6 +406,87 @@ for(let i=0;i<18;i++){
   e.style.animationDelay=(-Math.random()*8)+'s';
   sky.appendChild(e);
 }
+
+// PDF.js dalam web
+const pdfUrl = 'Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf';
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let pdfDoc = null, currentPage = 1, renderTask = null;
+const canvas = document.getElementById('pdfCanvas');
+const ctx = canvas.getContext('2d');
+const msg = document.getElementById('bookMsg');
+const pageInput = document.getElementById('pageNum');
+const pageTotal = document.getElementById('pageTotal');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const btnPaper = document.getElementById('btnPaper');
+const viewer = document.getElementById('bookViewer');
+const prog = document.getElementById('bookProgress');
+
+pdfjsLib.getDocument(pdfUrl).promise.then(doc => {
+  pdfDoc = doc;
+  pageTotal.textContent = '/ ' + doc.numPages;
+  pageInput.max = doc.numPages;
+  msg.style.display = 'none';
+  canvas.style.display = 'block';
+  renderPage(1);
+}).catch(err => {
+  console.error(err);
+  msg.innerHTML = '<strong>Fail PDF tidak ditemui (404)</strong><br>Pastikan fail <code>' + pdfUrl + '</code> sudah di-upload ke dalam repo <code>Atlas</code>.';
+});
+
+function renderPage(num) {
+  if(!pdfDoc) return;
+  if(renderTask){ renderTask.cancel(); }
+  prog.style.width = ((num / pdfDoc.numPages) * 100) + '%';
+  btnPrev.disabled = (num <= 1);
+  btnNext.disabled = (num >= pdfDoc.numPages);
+  pageInput.value = num;
+
+  pdfDoc.getPage(num).then(page => {
+    const containerW = Math.max(280, viewer.clientWidth - 28);
+    const unscaled = page.getViewport({ scale: 1 });
+    const scale = (containerW / unscaled.width) * 1.35;
+    const viewport = page.getViewport({ scale });
+
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    const renderContext = { canvasContext: ctx, viewport };
+    renderTask = page.render(renderContext);
+    renderTask.promise.catch(()=>{});
+  });
+}
+
+btnPrev.onclick = () => {
+  if(pdfDoc && currentPage > 1){ currentPage--; renderPage(currentPage); }
+};
+btnNext.onclick = () => {
+  if(pdfDoc && currentPage < pdfDoc.numPages){ currentPage++; renderPage(currentPage); }
+};
+pageInput.onchange = () => {
+  let val = parseInt(pageInput.value, 10);
+  if(pdfDoc && val >= 1 && val <= pdfDoc.numPages){
+    currentPage = val;
+    renderPage(currentPage);
+  }
+};
+btnPaper.onclick = () => {
+  viewer.classList.toggle('dark-paper');
+  btnPaper.textContent = viewer.classList.contains('dark-paper') ? '☀️ Mod Kertas' : '🌙 Mod Gelap';
+};
+
+let touchX = null;
+viewer.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, {passive:true});
+viewer.addEventListener('touchend', e => {
+  if(touchX === null || !pdfDoc) return;
+  const diff = e.changedTouches[0].screenX - touchX;
+  if(Math.abs(diff) > 60){
+    if(diff < 0 && currentPage < pdfDoc.numPages){ currentPage++; renderPage(currentPage); }
+    if(diff > 0 && currentPage > 1){ currentPage--; renderPage(currentPage); }
+  }
+  touchX = null;
+}, {passive:true});
 </script>
 </body>
 </html>
