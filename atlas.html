@@ -9,7 +9,7 @@
   --bg:#07060b;--panel:rgba(255,255,255,.03);--border:rgba(240,179,94,.2);
   --amber:#e8a64c;--amber2:#ffdca8;--crimson:#b83243;--violet:#6f52b5;
   --text:#ece6da;--muted:#9a92a2;--gold:rgba(232,166,76,.4);
-  --font-scale:1.05;
+  --font-scale:1.02;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -38,8 +38,7 @@ h1,h2,h3{font-family:Georgia,'Palatino Linotype',serif;font-weight:600}
   width:min(240px,60vw);border-radius:16px;
   border:1px solid rgba(240,179,94,.35);
   box-shadow:0 0 40px rgba(0,0,0,.85),0 0 28px rgba(232,166,76,.25);
-  margin-bottom:18px;
-  animation:floatBird 4.5s ease-in-out infinite;
+  margin-bottom:18px;animation:floatBird 4.5s ease-in-out infinite;
 }
 @keyframes floatBird{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .kicker{font-size:.7rem;letter-spacing:6px;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
@@ -55,92 +54,64 @@ h1,h2,h3{font-family:Georgia,'Palatino Linotype',serif;font-weight:600}
 .ember{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--amber2);box-shadow:0 0 8px var(--amber);opacity:.7;animation:rise linear infinite}
 @keyframes rise{0%{transform:translateY(15px);opacity:0}20%{opacity:.8}100%{transform:translateY(-95vh);opacity:0}}
 
-section{padding:48px 36px;max-width:960px;margin:0 auto}
+section{padding:48px 36px;max-width:900px;margin:0 auto}
 .sh{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .sh .roman{font-family:Georgia,serif;font-size:1.85rem;color:var(--amber);line-height:1}
 .sh h2{font-size:1.4rem}
 .sh .count{margin-left:auto;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
 p.lead{font-size:.92rem;opacity:.9;margin-bottom:14px}
 
-/* TOOLBAR BACAAN */
+/* TOOLBAR */
 .reader-toolbar{
   display:flex;flex-direction:column;gap:10px;
   background:rgba(22,17,34,.92);border:1px solid var(--border);
   border-radius:14px;padding:12px;margin-bottom:16px;
 }
 .reader-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.r-btn{
-  background:rgba(232,166,76,.1);border:1px solid var(--gold);color:var(--amber2);
-  padding:8px 13px;border-radius:10px;font-size:.8rem;cursor:pointer;font-weight:600;
-}
-.r-btn:hover{background:rgba(232,166,76,.2)}
-.r-search{
-  flex:1;min-width:150px;background:#0d0a16;color:var(--amber2);
-  border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.85rem;
-}
-.r-jump{
-  width:64px;text-align:center;background:#0d0a16;color:var(--amber2);
-  border:1px solid var(--border);border-radius:8px;padding:7px;font-size:.85rem;
-}
+.r-btn{background:rgba(232,166,76,.1);border:1px solid var(--gold);color:var(--amber2);padding:8px 13px;border-radius:10px;font-size:.8rem;cursor:pointer;font-weight:600}
+.r-search{flex:1;min-width:150px;background:#0d0a16;color:var(--amber2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.85rem}
+.r-jump{width:64px;text-align:center;background:#0d0a16;color:var(--amber2);border:1px solid var(--border);border-radius:8px;padding:7px;font-size:.85rem}
 
-/* KAD BACAAN — SAMA MACAM SCREENSHOT */
+/* KAD BACAAN — KIRI RATA & KEMAS */
 .book-text{display:flex;flex-direction:column;gap:16px}
 .page-card{
-  background:linear-gradient(160deg,rgba(255,245,225,.045),rgba(15,12,24,.65));
+  background:linear-gradient(160deg,rgba(255,245,225,.04),rgba(15,12,24,.68));
   border:1px solid rgba(232,166,76,.28);
-  border-radius:16px;padding:22px 24px;
-  transition:background .25s,color .25s;
+  border-radius:16px;padding:20px 22px;
+  text-align:left !important;
 }
-body.paper-mode .page-card{
-  background:#f6f0e4;color:#1e1712;border-color:#d6c3a1;
-}
+body.paper-mode .page-card{background:#f6f0e4;color:#1e1712;border-color:#d6c3a1}
 body.paper-mode .page-card .p-num{color:#9a5b13}
 .page-card .p-num{
   font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
   color:var(--crimson);margin-bottom:10px;font-family:Georgia,serif;font-weight:700;
+  text-align:left !important;
 }
 .page-card .p-body{
   font-family:Georgia,'Palatino Linotype',serif;
-  font-size:calc(1.02rem * var(--font-scale));
-  line-height:1.82;opacity:.95;
-  white-space:pre-wrap;word-wrap:break-word;
+  font-size:calc(1rem * var(--font-scale));
+  line-height:1.85;opacity:.95;
+  white-space:normal;text-align:left !important;
+  word-wrap:break-word;hyphens:auto;
 }
+.page-card .p-body p{margin-bottom:0.9em}
+.page-card .p-body p:last-child{margin-bottom:0}
 .page-card.hidden{display:none}
-.book-loading{
-  color:var(--muted);font-size:.92rem;padding:24px;
-  text-align:center;border:1px dashed var(--border);border-radius:14px;
-}
+.book-loading{color:var(--muted);font-size:.92rem;padding:24px;text-align:center;border:1px dashed var(--border);border-radius:14px}
 
-/* POSTER */
-.poster-wrap{
-  position:relative;border-radius:18px;overflow:hidden;
-  border:1px solid rgba(240,179,94,.35);
-  box-shadow:0 18px 50px rgba(0,0,0,.7);
-  max-width:540px;margin:0 auto;
-}
+/* POSTER & GALERI */
+.poster-wrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(240,179,94,.35);box-shadow:0 18px 50px rgba(0,0,0,.7);max-width:540px;margin:0 auto}
 .poster-wrap img{width:100%;display:block;animation:posterBreath 8s ease-in-out infinite}
 @keyframes posterBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.poster-glow{
-  position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 50% 45%,rgba(232,166,76,.18),transparent 65%);
-  animation:glowPulse 4s ease-in-out infinite;
-}
+.poster-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(232,166,76,.18),transparent 65%);animation:glowPulse 4s ease-in-out infinite}
 @keyframes glowPulse{0%,100%{opacity:.35}50%{opacity:.8}}
 
-/* GALERI 9 KARAKTER */
 .char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:18px}
-.char-card{
-  background:linear-gradient(180deg,rgba(22,17,34,.85),rgba(9,7,15,.96));
-  border:1px solid var(--border);border-radius:16px;overflow:hidden;
-  box-shadow:0 10px 30px rgba(0,0,0,.55);transition:.3s;
-}
+.char-card{background:linear-gradient(180deg,rgba(22,17,34,.85),rgba(9,7,15,.96));border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:.3s}
 .char-card:hover{border-color:var(--amber);transform:translateY(-4px)}
-.char-gif-box{
-  aspect-ratio:1/1;width:100%;overflow:hidden;background:#0d0a16;
-  display:flex;align-items:center;justify-content:center;
-}
+.char-gif-box{aspect-ratio:1/1;width:100%;overflow:hidden;background:#0d0a16;display:flex;align-items:center;justify-content:center}
 .char-gif-box img{width:100%;height:100%;object-fit:cover;display:block}
-.char-info{padding:15px 16px}
+.char-info{padding:15px 16px;text-align:left}
 .char-info h3{font-size:1.08rem;color:var(--amber2);margin-bottom:4px}
 .char-info .role{font-size:.66rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--crimson);margin-bottom:8px}
 .char-info p{font-size:.84rem;opacity:.88}
@@ -159,13 +130,13 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   .nav{display:flex;gap:5px}
   .nav a{padding:5px 9px;font-size:.72rem;border-left:none;border-radius:6px;flex-shrink:0}
   .main{margin-left:0}
-  section{padding:32px 14px}
+  section{padding:30px 14px}
   .cover{min-height:calc(100vh - 48px);padding:32px 16px}
   .char-grid{grid-template-columns:1fr 1fr;gap:12px}
   .char-info{padding:12px}
   .char-info h3{font-size:.95rem}
   .char-info p{font-size:.78rem}
-  .page-card{padding:20px 18px}
+  .page-card{padding:18px 16px}
 }
 @media(max-width:460px){.char-grid{grid-template-columns:1fr}}
 </style>
@@ -187,7 +158,6 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
 <main class="main">
 
-  <!-- COVER -->
   <div class="cover">
     <div class="sky" id="sky"></div>
     <div class="cover-content">
@@ -206,10 +176,9 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
   <div class="div"><span>✦</span></div>
 
-  <!-- SEMUA 148 HALAMAN TEKS -->
   <section id="bacaweb">
     <div class="sh"><span class="roman">148</span><h2>Atlas Penuh — 148 Halaman</h2><span class="count" id="pageCountLabel">Memuat...</span></div>
-    <p class="lead">Semua halaman bacaan dipaparkan dalam bentuk teks tajam.</p>
+    <p class="lead">Teks kiri rata, kemas perenggan.</p>
 
     <div class="reader-toolbar">
       <div class="reader-row">
@@ -232,7 +201,6 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
   <div class="div"><span>✦</span></div>
 
-  <!-- GALERI KARAKTER -->
   <section id="galeri">
     <div class="sh"><span class="roman">9</span><h2>Galeri Karakter</h2></div>
     <div class="char-grid">
@@ -250,7 +218,6 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
   <div class="div"><span>✦</span></div>
 
-  <!-- POSTER EPIK -->
   <section id="poster">
     <div class="sh"><span class="roman">✧</span><h2>Poster Epik Atlas</h2></div>
     <div class="poster-wrap">
@@ -270,7 +237,6 @@ window.addEventListener('scroll',()=>{
   const h=document.documentElement;
   document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
 });
-
 const sky=document.getElementById('sky');
 for(let i=0;i<18;i++){
   const e=document.createElement('span');
@@ -282,113 +248,94 @@ for(let i=0;i<18;i++){
   sky.appendChild(e);
 }
 
-const bookText = document.getElementById('bookText');
-const pageCountLabel = document.getElementById('pageCountLabel');
-const searchBox = document.getElementById('searchBox');
-const jumpPage = document.getElementById('jumpPage');
-const btnJump = document.getElementById('btnJump');
-const fontPlus = document.getElementById('fontPlus');
-const fontMinus = document.getElementById('fontMinus');
-const btnTheme = document.getElementById('btnTheme');
-const btnReset = document.getElementById('btnReset');
+const bookText=document.getElementById('bookText');
+const pageCountLabel=document.getElementById('pageCountLabel');
+const searchBox=document.getElementById('searchBox');
+const jumpPage=document.getElementById('jumpPage');
+const btnJump=document.getElementById('btnJump');
+const fontPlus=document.getElementById('fontPlus');
+const fontMinus=document.getElementById('fontMinus');
+const btnTheme=document.getElementById('btnTheme');
+const btnReset=document.getElementById('btnReset');
 
-let fontScale = 1.05;
-const cardsData = [];
+let fontScale=1.02;
+const cardsData=[];
 
 function kemasTeks(t){
-  return (t || '')
+  return (t||'')
     .replace(/\r/g,'')
-    .replace(/[ \t]+/g,' ')
-    // cantum baris PDF jadi perenggan cantik macam screenshot
-    .replace(/([^\n])\n([^\n])/g,'$1 $2')
+    .split('\n')
+    .map(line => line.replace(/[ \t]+/g,' ').trim())
+    .join('\n')
     .replace(/\n{3,}/g,'\n\n')
     .trim();
 }
 
-fetch('Atlas.txt')
-  .then(res => {
-    if(!res.ok) throw new Error('Atlas.txt tidak dijumpai');
-    return res.text();
-  })
-  .then(raw => {
-    const parts = raw.split(/===\s*HALAMAN\s+(\d+)\s*===/i);
-    bookText.innerHTML = '';
+function pecahPerenggan(teks){
+  const paras = teks.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  const frag=document.createDocumentFragment();
+  paras.forEach(p=>{
+    const el=document.createElement('p');
+    el.textContent=p;
+    frag.appendChild(el);
+  });
+  return frag;
+}
 
-    let pages = [];
-    if(parts.length >= 3){
-      for(let i = 1; i < parts.length; i += 2){
-        const num = parseInt(parts[i], 10) || pages.length + 1;
-        const text = kemasTeks(parts[i+1]);
-        pages.push({ num, text });
+fetch('Atlas.txt')
+  .then(res=>{ if(!res.ok) throw new Error('Atlas.txt tiada'); return res.text(); })
+  .then(raw=>{
+    const parts=raw.split(/===\s*HALAMAN\s+(\d+)\s*===/i);
+    bookText.innerHTML='';
+    let pages=[];
+    if(parts.length>=3){
+      for(let i=1;i<parts.length;i+=2){
+        const num=parseInt(parts[i],10)||pages.length+1;
+        pages.push({num, text:kemasTeks(parts[i+1])});
       }
     } else {
-      pages = [{ num: 1, text: kemasTeks(raw) }];
+      pages=[{num:1, text:kemasTeks(raw)}];
     }
-
-    pageCountLabel.textContent = pages.length + ' Halaman';
-
-    pages.forEach(p => {
-      const card = document.createElement('article');
-      card.className = 'page-card';
-      card.id = 'hlm-' + p.num;
-      card.dataset.page = p.num;
-      card.dataset.text = (p.text || '').toLowerCase();
-      card.innerHTML = '<div class="p-num">Halaman ' + p.num + '</div><div class="p-body"></div>';
-      card.querySelector('.p-body').textContent = p.text || '[Halaman lukisan / tiada teks]';
+    pageCountLabel.textContent=pages.length+' Halaman';
+    pages.forEach(p=>{
+      const card=document.createElement('article');
+      card.className='page-card';
+      card.id='hlm-'+p.num;
+      card.dataset.page=p.num;
+      card.dataset.text=(p.text||'').toLowerCase();
+      card.innerHTML='<div class="p-num">Halaman '+p.num+'</div><div class="p-body"></div>';
+      const body=card.querySelector('.p-body');
+      if(p.text) body.appendChild(pecahPerenggan(p.text));
+      else body.textContent='[Halaman lukisan / tiada teks]';
       bookText.appendChild(card);
       cardsData.push(card);
     });
   })
-  .catch(err => {
+  .catch(err=>{
     console.error(err);
-    pageCountLabel.textContent = '0 Halaman';
-    bookText.innerHTML = '<div class="book-loading">Gagal muat <strong>Atlas.txt</strong>. Pastikan fail <code>Atlas.txt</code> ada dalam repo.</div>';
+    pageCountLabel.textContent='0 Halaman';
+    bookText.innerHTML='<div class="book-loading">Gagal muat <strong>Atlas.txt</strong>.</div>';
   });
 
-searchBox.addEventListener('input', () => {
-  const q = searchBox.value.trim().toLowerCase();
-  let visible = 0;
-  cardsData.forEach(card => {
-    if(!q || card.dataset.text.includes(q)){
-      card.classList.remove('hidden');
-      visible++;
-    } else {
-      card.classList.add('hidden');
-    }
+searchBox.addEventListener('input',()=>{
+  const q=searchBox.value.trim().toLowerCase();
+  let visible=0;
+  cardsData.forEach(card=>{
+    if(!q||card.dataset.text.includes(q)){ card.classList.remove('hidden'); visible++; }
+    else card.classList.add('hidden');
   });
-  pageCountLabel.textContent = q ? (visible + ' / ' + cardsData.length + ' Halaman') : (cardsData.length + ' Halaman');
+  pageCountLabel.textContent=q?(visible+' / '+cardsData.length+' Halaman'):(cardsData.length+' Halaman');
 });
-
-btnJump.onclick = () => {
-  const num = parseInt(jumpPage.value, 10);
-  if(!num || num < 1) return;
-  const target = document.getElementById('hlm-' + num);
-  if(target){
-    target.classList.remove('hidden');
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+btnJump.onclick=()=>{
+  const num=parseInt(jumpPage.value,10);
+  if(!num||num<1) return;
+  const target=document.getElementById('hlm-'+num);
+  if(target){ target.classList.remove('hidden'); target.scrollIntoView({behavior:'smooth',block:'start'}); }
 };
-
-fontPlus.onclick = () => {
-  fontScale = Math.min(1.8, +(fontScale + 0.1).toFixed(2));
-  document.documentElement.style.setProperty('--font-scale', fontScale);
-};
-fontMinus.onclick = () => {
-  fontScale = Math.max(0.8, +(fontScale - 0.1).toFixed(2));
-  document.documentElement.style.setProperty('--font-scale', fontScale);
-};
-
-btnTheme.onclick = () => {
-  document.body.classList.toggle('paper-mode');
-  btnTheme.textContent = document.body.classList.contains('paper-mode') ? '🌙 Mod Gelap' : '☀️ Mod Kertas';
-};
-
-btnReset.onclick = () => {
-  searchBox.value = '';
-  jumpPage.value = '';
-  cardsData.forEach(c => c.classList.remove('hidden'));
-  pageCountLabel.textContent = cardsData.length + ' Halaman';
-};
+fontPlus.onclick=()=>{ fontScale=Math.min(1.8,+(fontScale+0.1).toFixed(2)); document.documentElement.style.setProperty('--font-scale',fontScale); };
+fontMinus.onclick=()=>{ fontScale=Math.max(0.8,+(fontScale-0.1).toFixed(2)); document.documentElement.style.setProperty('--font-scale',fontScale); };
+btnTheme.onclick=()=>{ document.body.classList.toggle('paper-mode'); btnTheme.textContent=document.body.classList.contains('paper-mode')?'🌙 Mod Gelap':'☀️ Mod Kertas'; };
+btnReset.onclick=()=>{ searchBox.value=''; jumpPage.value=''; cardsData.forEach(c=>c.classList.remove('hidden')); pageCountLabel.textContent=cardsData.length+' Halaman'; };
 </script>
 </body>
 </html>
