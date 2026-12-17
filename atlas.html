@@ -1,0 +1,741 @@
+﻿<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas Dunia PemuisiSenja</title>
+<style>
+  :root{
+    --bg:#0b0a12;
+    --bg2:#14101f;
+    --panel:rgba(255,255,255,0.035);
+    --panel-border:rgba(255,200,120,0.14);
+    --amber:#f0b35e;
+    --amber-soft:#ffd9a0;
+    --violet:#8b6fd4;
+    --rose:#d4728a;
+    --text:#ece7dd;
+    --muted:#9a92a8;
+    --gold-line:rgba(240,179,94,0.35);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(139,111,212,0.18), transparent 60%),
+      radial-gradient(900px 500px at 10% 10%, rgba(240,179,94,0.10), transparent 60%),
+      radial-gradient(1000px 800px at 50% 100%, rgba(212,114,138,0.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4,.serif{
+    font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+    font-weight:600;
+    letter-spacing:0.5px;
+  }
+
+  /* progress bar */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0%;
+    background:linear-gradient(90deg,var(--amber),var(--rose),var(--violet));
+    z-index:100;transition:width 0.1s linear;
+  }
+
+  /* sidebar */
+  .sidebar{
+    position:fixed;top:0;left:0;width:270px;height:100vh;
+    background:linear-gradient(180deg,rgba(20,16,31,0.95),rgba(11,10,18,0.98));
+    border-right:1px solid var(--panel-border);
+    padding:28px 22px;
+    overflow-y:auto;
+    z-index:50;
+    backdrop-filter:blur(8px);
+  }
+  .sidebar::-webkit-scrollbar{width:6px}
+  .sidebar::-webkit-scrollbar-thumb{background:rgba(240,179,94,0.25);border-radius:3px}
+
+  .brand{
+    font-family:'Palatino Linotype',Georgia,serif;
+    font-size:1.05rem;
+    color:var(--amber-soft);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .brand-sub{
+    font-size:0.72rem;
+    color:var(--muted);
+    letter-spacing:1.5px;
+    margin-bottom:26px;
+    text-transform:uppercase;
+  }
+
+  .nav-title{
+    font-size:0.68rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:22px 0 10px;
+  }
+
+  .nav a{
+    display:block;
+    padding:8px 12px;
+    color:var(--text);
+    text-decoration:none;
+    font-size:0.88rem;
+    border-left:2px solid transparent;
+    border-radius:0 6px 6px 0;
+    transition:all 0.2s;
+    opacity:0.82;
+  }
+  .nav a:hover{
+    background:var(--panel);
+    border-left-color:var(--amber);
+    opacity:1;
+    padding-left:16px;
+  }
+  .nav a .num{
+    color:var(--amber);
+    font-family:'Palatino Linotype',Georgia,serif;
+    margin-right:8px;
+    font-size:0.8rem;
+  }
+
+  /* main */
+  .main{
+    margin-left:270px;
+    padding:0;
+  }
+
+  /* cover */
+  .cover{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    text-align:center;
+    padding:60px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::before{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      radial-gradient(600px 400px at 50% 40%, rgba(240,179,94,0.10), transparent 70%);
+    pointer-events:none;
+  }
+
+  .ornament{
+    width:180px;height:180px;
+    color:var(--amber);
+    opacity:0.85;
+    margin-bottom:20px;
+    animation:slowspin 60s linear infinite;
+  }
+  @keyframes slowspin{
+    from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}
+  }
+
+  .cover .kicker{
+    font-size:0.75rem;
+    letter-spacing:6px;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:18px;
+  }
+  .cover h1{
+    font-size:clamp(2.2rem,5vw,4rem);
+    line-height:1.1;
+    background:linear-gradient(135deg,var(--amber-soft),var(--amber),var(--rose));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:18px;
+  }
+  .cover .sub{
+    max-width:620px;
+    color:var(--muted);
+    font-size:1rem;
+    margin-bottom:8px;
+  }
+  .cover .meta{
+    margin-top:30px;
+    font-size:0.8rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .cover .meta span{color:var(--amber)}
+
+  .scroll-btn{
+    margin-top:40px;
+    display:inline-block;
+    padding:12px 28px;
+    border:1px solid var(--gold-line);
+    border-radius:30px;
+    color:var(--amber-soft);
+    text-decoration:none;
+    font-size:0.85rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transition:all 0.3s;
+    background:rgba(240,179,94,0.04);
+  }
+  .scroll-btn:hover{
+    background:rgba(240,179,94,0.14);
+    border-color:var(--amber);
+    transform:translateY(-2px);
+  }
+
+  /* sections */
+  section{
+    padding:70px 60px;
+    max-width:980px;
+    margin:0 auto;
+  }
+
+  .section-head{
+    display:flex;align-items:baseline;gap:16px;
+    margin-bottom:36px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--panel-border);
+  }
+  .section-head .roman{
+    font-family:'Palatino Linotype',Georgia,serif;
+    font-size:2.4rem;
+    color:var(--amber);
+    line-height:1;
+  }
+  .section-head h2{
+    font-size:1.7rem;
+    color:var(--text);
+  }
+  .section-head .count{
+    margin-left:auto;
+    font-size:0.75rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  p.lead{
+    font-size:1.02rem;
+    color:var(--text);
+    opacity:0.9;
+    margin-bottom:22px;
+  }
+
+  /* 12 kitab grid */
+  .kitab-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:12px;
+    margin-top:10px;
+  }
+  .kitab-card{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:12px;
+    padding:16px 18px;
+    transition:all 0.25s;
+    cursor:default;
+  }
+  .kitab-card:hover{
+    border-color:var(--amber);
+    background:rgba(240,179,94,0.06);
+    transform:translateY(-3px);
+  }
+  .kitab-card.active{
+    border-color:var(--amber);
+    background:linear-gradient(135deg,rgba(240,179,94,0.14),rgba(139,111,212,0.08));
+    box-shadow:0 0 24px rgba(240,179,94,0.12);
+  }
+  .kitab-card .k-roman{
+    font-family:'Palatino Linotype',Georgia,serif;
+    font-size:1.3rem;
+    color:var(--amber);
+    margin-bottom:4px;
+  }
+  .kitab-card .k-name{
+    font-size:0.85rem;
+    color:var(--text);
+    line-height:1.4;
+  }
+  .kitab-card .k-count{
+    font-size:0.7rem;
+    color:var(--muted);
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-top:8px;
+  }
+
+  /* era banner */
+  .era-banner{
+    background:linear-gradient(120deg,rgba(240,179,94,0.10),rgba(139,111,212,0.10));
+    border:1px solid var(--panel-border);
+    border-left:3px solid var(--amber);
+    border-radius:0 14px 14px 0;
+    padding:24px 28px;
+    margin-bottom:36px;
+  }
+  .era-banner h3{
+    color:var(--amber-soft);
+    font-size:1.15rem;
+    margin-bottom:8px;
+  }
+  .era-banner p{
+    color:var(--text);
+    opacity:0.88;
+    font-size:0.94rem;
+  }
+
+  /* event cards */
+  .event{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:14px;
+    padding:26px 28px;
+    margin-bottom:18px;
+    transition:all 0.3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .event::before{
+    content:"";
+    position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--amber),var(--rose));
+    opacity:0.5;
+  }
+  .event:hover{
+    border-color:var(--gold-line);
+    background:rgba(255,255,255,0.05);
+    transform:translateX(4px);
+  }
+  .event .e-head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;
+    margin-bottom:10px;
+  }
+  .event .e-num{
+    font-family:'Palatino Linotype',Georgia,serif;
+    color:var(--amber);
+    font-size:0.95rem;
+    letter-spacing:1px;
+  }
+  .event .e-title{
+    font-size:1.12rem;
+    color:var(--text);
+    font-family:'Palatino Linotype',Georgia,serif;
+  }
+  .event .e-body{
+    font-size:0.94rem;
+    color:var(--text);
+    opacity:0.86;
+    margin-bottom:14px;
+  }
+  .event .e-body em{color:var(--amber-soft);font-style:italic}
+
+  .chips{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px dashed rgba(255,255,255,0.08);
+  }
+  .chip{
+    font-size:0.72rem;
+    letter-spacing:0.5px;
+    padding:5px 12px;
+    border-radius:20px;
+    background:rgba(240,179,94,0.08);
+    border:1px solid rgba(240,179,94,0.2);
+    color:var(--amber-soft);
+  }
+  .chip.violet{
+    background:rgba(139,111,212,0.10);
+    border-color:rgba(139,111,212,0.25);
+    color:#c9b8f0;
+  }
+
+  /* featured story */
+  .featured{
+    background:linear-gradient(135deg,rgba(139,111,212,0.10),rgba(212,114,138,0.07));
+    border:1px solid rgba(139,111,212,0.25);
+    border-radius:16px;
+    padding:30px 32px;
+    margin:26px 0;
+  }
+  .featured .f-label{
+    font-size:0.7rem;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--rose);
+    margin-bottom:8px;
+  }
+  .featured h3{
+    font-size:1.3rem;
+    color:var(--amber-soft);
+    margin-bottom:16px;
+  }
+  .featured p{
+    font-size:0.94rem;
+    opacity:0.88;
+    margin-bottom:12px;
+  }
+  .featured p:last-child{margin-bottom:0}
+
+  /* divider */
+  .divider{
+    display:flex;align-items:center;justify-content:center;
+    margin:40px 0;
+    color:var(--amber);
+    opacity:0.5;
+  }
+  .divider::before,.divider::after{
+    content:"";
+    flex:1;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold-line),transparent);
+  }
+  .divider span{
+    padding:0 18px;
+    font-size:1.1rem;
+  }
+
+  /* reveal animation */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease,transform 0.7s ease;
+  }
+  .reveal.show{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding:50px 20px 70px;
+    color:var(--muted);
+    font-size:0.8rem;
+    letter-spacing:1px;
+    border-top:1px solid var(--panel-border);
+    margin-top:40px;
+  }
+  footer .f-title{
+    color:var(--amber);
+    font-family:'Palatino Linotype',Georgia,serif;
+    font-size:1rem;
+    margin-bottom:6px;
+  }
+
+  /* mobile */
+  @media (max-width:900px){
+    .sidebar{
+      position:relative;
+      width:100%;height:auto;
+      border-right:none;
+      border-bottom:1px solid var(--panel-border);
+    }
+    .main{margin-left:0}
+    section{padding:50px 24px}
+    .cover{padding:80px 24px}
+    .nav{display:flex;flex-wrap:wrap;gap:4px}
+    .nav a{font-size:0.8rem;padding:6px 10px}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">PemuisiSenja</div>
+  <div class="brand-sub">Atlas Dunia</div>
+
+  <div class="nav-title">Baca</div>
+  <nav class="nav">
+    <a href="#tentang">Tentang Atlas</a>
+    <a href="#peta"><span class="num">·</span>Dua Belas Kitab</a>
+    <a href="#kitab1"><span class="num">I</span>Zaman Purba</a>
+    <a href="#hikayat">Hikayat Terpilih</a>
+  </nav>
+
+  <div class="nav-title">Kitab Lain</div>
+  <nav class="nav">
+    <a href="#peta"><span class="num">II</span>Seguntang</a>
+    <a href="#peta"><span class="num">III</span>Sebelum Melaka</a>
+    <a href="#peta"><span class="num">IV</span>Melaka Awal</a>
+    <a href="#peta"><span class="num">V</span>Kesultanan</a>
+    <a href="#peta"><span class="num">VI</span>Perang Bayang</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- COVER -->
+  <div class="cover">
+    <svg class="ornament" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+      <circle cx="100" cy="100" r="92" stroke-width="1" opacity="0.6"/>
+      <circle cx="100" cy="100" r="74" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="100" cy="100" r="46" stroke-width="0.6" opacity="0.4"/>
+      <circle cx="100" cy="100" r="20" stroke-width="0.8" opacity="0.7"/>
+      <!-- 8-point star -->
+      <path d="M100 8 L108 92 L192 100 L108 108 L100 192 L92 108 L8 100 L92 92 Z" stroke-width="1" fill="rgba(240,179,94,0.08)"/>
+      <!-- diagonal points -->
+      <path d="M100 30 L106 94 L170 100 L106 106 L100 170 L94 106 L30 100 L94 94 Z" stroke-width="0.6" opacity="0.6" transform="rotate(45 100 100)"/>
+      <circle cx="100" cy="100" r="4" fill="currentColor" stroke="none"/>
+    </svg>
+
+    <div class="kicker">Ensiklopedia Catatan</div>
+    <h1>Atlas Dunia<br>Pemuisi Senja</h1>
+    <p class="sub">Dari zaman makhluk purba hingga waris di zaman menara mencakar langit.</p>
+    <p class="sub">Dua belas kitab hikayat · Kitab Kaum · Hikayat Tahun · salasilah · alam dan makhluk · pusaka · indeks nama</p>
+
+    <div class="meta">
+      <span>115</span> peristiwa · <span>12</span> kitab · <span>133</span> kisah · 16 Disember 2026
+    </div>
+
+    <a href="#tentang" class="scroll-btn">Mula Membaca ↓</a>
+  </div>
+
+  <!-- TENTANG -->
+  <section id="tentang" class="reveal">
+    <div class="section-head">
+      <span class="roman">∞</span>
+      <h2>Tentang Atlas Ini</h2>
+    </div>
+    <p class="lead">Ini catatan tentang satu dunia: dunia hikayat yang diceritakan <strong style="color:var(--amber-soft)">PemuisiSenja</strong>, daripada zaman makhluk purba sebelum raja-raja turun, hingga para waris di zaman menara mencakar langit.</p>
+    <p class="lead">Bahagian pertama ialah dua belas kitab, satu bagi setiap zaman. Setiap kitab dibuka dengan huraian zamannya, kemudian hikayatnya diceritakan bab demi bab mengikut urutan dalam cerita: apa yang berlaku, siapa yang berkata apa, dan bagaimana ia berakhir.</p>
+    <p class="lead">Selepas dua belas kitab itu datang <strong style="color:var(--amber-soft)">Kitab Kaum</strong>, yang memperincikan setiap suku, pasukan dan kerajaan: Biduanda dengan empat sukunya (Nengarang, Jenang, Kebangsa, Serumpun), Jatara Bayu, Pawana Bayang, Bunian, dan Orang Laut.</p>
+    <p class="lead">Bahagian akhir ialah lampiran: Hikayat Tahun, watak ikut kaum, salasilah, alam dan makhluk, pusaka, musuh, siri, daftar kisah, benang yang merentas zaman, dan indeks nama.</p>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- PETA 12 KITAB -->
+  <section id="peta" class="reveal">
+    <div class="section-head">
+      <span class="roman">XII</span>
+      <h2>Dua Belas Kitab</h2>
+      <span class="count">115 peristiwa</span>
+    </div>
+
+    <div class="kitab-grid">
+      <div class="kitab-card active">
+        <div class="k-roman">I</div>
+        <div class="k-name">Zaman Purba</div>
+        <div class="k-count">12 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">II</div>
+        <div class="k-name">Bukit Seguntang &amp; Raja-Raja Awal</div>
+        <div class="k-count">8 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">III</div>
+        <div class="k-name">Sebelum Melaka</div>
+        <div class="k-count">9 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">IV</div>
+        <div class="k-name">Melaka Awal</div>
+        <div class="k-count">5 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">V</div>
+        <div class="k-name">Kesultanan Melaka</div>
+        <div class="k-count">17 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">VI</div>
+        <div class="k-name">Perang Bayang 1499</div>
+        <div class="k-count">6 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">VII</div>
+        <div class="k-name">Kejatuhan Melaka</div>
+        <div class="k-count">8 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">VIII</div>
+        <div class="k-name">Selepas Melaka</div>
+        <div class="k-count">6 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">IX</div>
+        <div class="k-name">Negeri Sembilan Abad ke-18</div>
+        <div class="k-count">5 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">X</div>
+        <div class="k-name">Zaman Penjajahan &amp; Perang</div>
+        <div class="k-count">10 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">XI</div>
+        <div class="k-name">Zaman Moden</div>
+        <div class="k-count">18 peristiwa</div>
+      </div>
+      <div class="kitab-card">
+        <div class="k-roman">XII</div>
+        <div class="k-name">Tanpa Zaman Tetap</div>
+        <div class="k-count">11 peristiwa</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- KITAB I -->
+  <section id="kitab1" class="reveal">
+    <div class="section-head">
+      <span class="roman">I</span>
+      <h2>Zaman Purba</h2>
+      <span class="count">sebelum raja-raja turun</span>
+    </div>
+
+    <div class="era-banner">
+      <h3>Huraian Zaman</h3>
+      <p>Dunia PemuisiSenja bermula dengan makhluk, bukan dengan raja. Jentayu dicipta <em>"dari sejuk dan seimbang"</em> pada awal kejadian. Pada zaman Nabi Sulaiman, Garuda bersayap tujuh bersumpah menggagalkan perkahwinan putera Rom dengan puteri China, dan semua semberani kehilangan sayap kerana angkuh kecuali seekor. Sumpah Garuda itu ditunaikan apabila Merong Mahawangsa membawa putera Rom ke China: Garuda menyerang, Jentayu lahir daripada panah warisan Merong, dan Merong bersama kaum gergasi membina Langkasuka.</p>
+    </div>
+
+    <p class="lead">Di samping jalur Garuda dan Jentayu, zaman ini memuatkan tiga kelompok cerita asal-usul. Yang pertama ialah gergasi Langkawi — Mat Raya, Mat Cincang dan Mat Sawar — bersama penjara bawah bumi bagi makhluk gelap bermata satu. Yang kedua ialah Bunian Selatan: Tok Maloi dan Puteri Kunun menutup Gua Batu Maloi, Maharaja Jin terkunci, dan empat suku penjaga digelar Biduanda. Yang ketiga ialah cerita asal tempat, iaitu Sang Kelembai, Tok Paroi dengan Bukit Putus, serta Santubong dan Sejinjang.</p>
+
+    <p class="lead">Zaman purba penting kerana hampir semua yang ditanam di sini dituai kemudian. Garuda kembali dalam Perang Bayang 1499. Semberani yang seekor itu sampai ke Raja Suran dan akhirnya kepada waris masa kini. Gua Batu Maloi menjadi latar tahun 1895, 1996 dan 2020. Sang Kelembai muncul semula sebagai guru Raja Bersiong dan sebagai pihak perjanjian dengan Parameswara, manakala Langkasuka menyambung kepada Raja Bersiong sebagai waris Merong Mahawangsa.</p>
+
+    <div class="divider"><span>❖</span></div>
+
+    <!-- EVENT 1.1 -->
+    <div class="event">
+      <div class="e-head">
+        <span class="e-num">1.1</span>
+        <span class="e-title">Awal Kejadian</span>
+      </div>
+      <div class="e-body">Jentayu dicipta <em>"dari sejuk dan seimbang"</em>, lambang sabar dan hikmah. Burung yang tenang dalam gerak tetapi tajam membaca maksud langit, dilatih dalam sunyi untuk mendengar tangisan yang tidak bersuara.</div>
+      <div class="chips">
+        <span class="chip">Siri: Hikayat Lepas</span>
+        <span class="chip violet">Tajuk: Hikayat Jentayu Melawan Garuda</span>
+      </div>
+    </div>
+
+    <!-- EVENT 1.2 -->
+    <div class="event">
+      <div class="e-head">
+        <span class="e-num">1.2</span>
+        <span class="e-title">Zaman Nabi Sulaiman</span>
+      </div>
+      <div class="e-body">Garuda bersayap tujuh bersumpah di hadapan Nabi Sulaiman untuk menggagalkan perkahwinan putera Rom dengan puteri China. Merong Mahawangsa diamanahkan membawa putera Rom ke China; Garuda menyerang, panah terakhir Merong melahirkan Jentayu, dan Merong terdampar di tanah kaum gergasi lalu bersama mereka membina <em>Langkasuka</em>.</div>
+      <div class="chips">
+        <span class="chip">Siri: Siri Hikayat Melayu</span>
+        <span class="chip violet">Tajuk: Merong Mahawangsa — Asal Muasal</span>
+      </div>
+    </div>
+
+    <!-- EVENT 1.3 -->
+    <div class="event">
+      <div class="e-head">
+        <span class="e-num">1.3</span>
+        <span class="e-title">Zaman Nabi Sulaiman — Semberani</span>
+      </div>
+      <div class="e-body">Sayap semua semberani ditanggalkan kerana angkuh, kecuali seekor yang kemudian diwarisi Iskandar Zulkarnain, lalu Raja Suran, lalu diiring ke Tanah Melayu untuk menyempurnakan janji di puncak Ledang. Di Perlis, Kesuma melihat kuda putih bersayap di lereng bukit — dan neneknya berbisik: <em>"Nenek percaya. Kuda putih bersayap yang kau nampak itu, namanya Semberani."</em></div>
+      <div class="chips">
+        <span class="chip">Siri: Hikayat Kursani</span>
+        <span class="chip violet">Tajuk: Sang Semberani Bahagian 1</span>
+      </div>
+    </div>
+
+    <!-- EVENT 1.4 -->
+    <div class="event">
+      <div class="e-head">
+        <span class="e-num">1.4</span>
+        <span class="e-title">Sebelum Manusia Menjejak Langkawi</span>
+      </div>
+      <div class="e-body">Suku gergasi Mat Raya dan Mat Cincang berperang; Mat Sawar membina penjara bawah bumi untuk makhluk gelap bermata satu, yang bisikannya kemudian melagakan kedua-dua gergasi hingga mereka rela menjadi gunung. Urat menjadi akar bumi, daging menjadi batu. Di Tasik Dayang Bunting, Puteri Mambang Sari muncul bersama tujuh ekor kura-kura dan seekor naga putih.</div>
+      <div class="chips">
+        <span class="chip">Siri: Leluhur Berdaulat</span>
+        <span class="chip violet">Tajuk: Waris Lang Buana — Rahsia Langkawi</span>
+      </div>
+    </div>
+
+    <!-- EVENT 1.5 -->
+    <div class="event">
+      <div class="e-head">
+        <span class="e-num">1.5</span>
+        <span class="e-title">Sekitar "Ribuan Tahun Dahulu" (anggaran)</span>
+      </div>
+      <div class="e-body">Air besar menelan sebuah negeri; kemudian putera penunggang naga hijau dari Gerhanapuri jatuh diserang lima naga hitam dan diselamatkan puteri bunian; Raja Gerhanapuri mengerah bala ke alam bunian. Kamel, di sungai kampung neneknya, disambar tangan seorang wanita berambut hitam yang kulitnya seakan memegang cahaya senja — dan masa berputar ke Tanah Melayu ribuan tahun dahulu.</div>
+      <div class="chips">
+        <span class="chip">Siri: Ceritera Senja</span>
+        <span class="chip violet">Tajuk: Air Mata Naga — Penantian Puteri Bunian</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- HIKAYAT TERPILIH -->
+  <section id="hikayat" class="reveal">
+    <div class="section-head">
+      <span class="roman">✧</span>
+      <h2>Hikayat Terpilih</h2>
+      <span class="count">petikan</span>
+    </div>
+
+    <div class="featured">
+      <div class="f-label">Penceritaan Semula · Hikayat / Lagenda</div>
+      <h3>Hikayat Raja Bersiong</h3>
+      <p>Seorang raja Kedah, waris Merong Mahawangsa dari seberang laut, dibesarkan dengan adat dan kitab lalu mewarisi takhta selepas ayahandanya mangkat. Pada mulanya negeri makmur: sawah menguning, laut memberi. Kemudian selera baginda berubah, bukan kerana sihir tetapi kerana nafsu.</p>
+      <p>Di satu penjuru negeri bangkit seorang pemuda, anak bekas panglima yang dibunuh senyap kerana mengetahui rahsia itu. Dia tidak bangkit dengan parang atau keris, tetapi dengan seruan dari rumah ke rumah: <em>"Jika kita terus tunduk pada takut, kita akan hilang seluruh hidup."</em></p>
+      <p>Rakyat bersatu dan mengepung istana pada malam tujuh likur dengan api dan kata. Pedomannya: asal usul yang mulia tidak menjamin kemuliaan kekal; bahaya sebenar bukan taring, tetapi apabila manusia menganggap dirinya tuhan atas manusia lain.</p>
+    </div>
+
+    <div class="featured">
+      <div class="f-label">Penceritaan Semula · Hikayat / Lagenda</div>
+      <h3>Hikayat Jentayu Melawan Garuda</h3>
+      <p>Pada awal kejadian, sebelum bumi diberi batas, Allah mencipta Jentayu daripada sejuk dan seimbang. Apabila manusia mula berlayar antara dua empayar besar, Rom dan China, membawa misi damai, Garuda yang sombong tidak mahu melihat kesatuan itu. <em>"Aku penjaga langit,"</em> katanya, <em>"tiada siapa bersatu tanpa izin kuasa."</em></p>
+      <p>Dua makhluk yang pernah bersaudara bertemu di langit terbuka. Ketika Jentayu mendapat ruang untuk membunuh, dia menoleh: <em>"Jika aku menikam, aku menang. Tetapi jika aku reda, aku jadi saksi bahawa kasih itu pilihan yang lebih tinggi."</em></p>
+      <p>Garuda tiada belas dan menikam dada Jentayu dengan paruhnya. Sayap suci itu gugur perlahan seperti embun meninggalkan pagi. Armada manusia terselamat dan laut kembali diam.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-title">Atlas Dunia PemuisiSenja</div>
+    <div>115 peristiwa · 12 kitab · 133 kisah · 16 Disember 2026</div>
+    <div style="margin-top:10px;opacity:0.6">Lukisan dalam atlas ini dijana sebagai bayangan. Ia bukan gambar daripada video.</div>
+  </footer>
+
+</main>
+
+<script>
+  // progress bar
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+  });
+
+  // reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
