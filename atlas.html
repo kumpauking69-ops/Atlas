@@ -6,12 +6,12 @@
 <title>Atlas Dunia PemuisiSenja</title>
 <style>
 :root{
-  --bg:#07060b;--panel:rgba(255,255,255,.03);--border:rgba(240,179,94,.18);
+  --bg:#07060b;--panel:rgba(255,255,255,.03);--border:rgba(240,179,94,.2);
   --amber:#e8a64c;--amber2:#ffdca8;--crimson:#b83243;--violet:#6f52b5;
-  --text:#ece6da;--muted:#948c9e;--gold:rgba(232,166,76,.4)
+  --text:#ece6da;--muted:#9a92a2;--gold:rgba(232,166,76,.4)
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:65px}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{
   background:
     radial-gradient(900px 500px at 80% -5%,rgba(111,82,181,.18),transparent 60%),
@@ -23,151 +23,158 @@ body{
 h1,h2,h3{font-family:Georgia,'Palatino Linotype',serif;font-weight:600}
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--crimson),var(--violet));z-index:100}
 
-/* SIDEBAR */
-.sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;background:linear-gradient(180deg,rgba(14,11,22,.97),rgba(7,6,11,.99));border-right:1px solid var(--border);padding:24px 18px;overflow-y:auto;z-index:60}
-.brand{font-family:Georgia,serif;font-size:.95rem;color:var(--amber2);letter-spacing:2px;text-transform:uppercase}
-.brand-sub{font-size:.68rem;color:var(--muted);letter-spacing:1.5px;margin-bottom:20px;text-transform:uppercase}
-.nav-title{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.sidebar{position:fixed;top:0;left:0;width:250px;height:100vh;background:linear-gradient(180deg,rgba(14,11,22,.97),rgba(7,6,11,.99));border-right:1px solid var(--border);padding:22px 16px;overflow-y:auto;z-index:60}
+.brand{font-family:Georgia,serif;font-size:.92rem;color:var(--amber2);letter-spacing:2px;text-transform:uppercase}
+.brand-sub{font-size:.66rem;color:var(--muted);letter-spacing:1.5px;margin-bottom:18px;text-transform:uppercase}
 .nav a{display:block;padding:7px 10px;color:var(--text);text-decoration:none;font-size:.82rem;border-left:2px solid transparent;border-radius:0 6px 6px 0;opacity:.82;transition:.2s}
 .nav a:hover{background:var(--panel);border-left-color:var(--amber);opacity:1;padding-left:14px}
-.main{margin-left:260px}
+.main{margin-left:250px}
 
-/* COVER */
-.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 22px;position:relative;overflow:hidden}
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 20px;position:relative;overflow:hidden}
 .sky{position:absolute;inset:0;pointer-events:none;z-index:0}
-.cover-content{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center}
-.ornament{width:130px;height:130px;color:var(--amber);margin-bottom:14px;animation:spin 70s linear infinite;opacity:.9}
-@keyframes spin{to{transform:rotate(360deg)}}
-.kicker{font-size:.72rem;letter-spacing:6px;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.cover-content{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;max-width:680px}
+.hero-bird{
+  width:min(250px,62vw);border-radius:16px;
+  border:1px solid rgba(240,179,94,.35);
+  box-shadow:0 0 40px rgba(0,0,0,.85),0 0 28px rgba(232,166,76,.25);
+  margin-bottom:18px;
+  animation:floatBird 4.5s ease-in-out infinite;
+}
+@keyframes floatBird{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.kicker{font-size:.7rem;letter-spacing:6px;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
 .cover h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.1;background:linear-gradient(135deg,var(--amber2),var(--amber),var(--crimson));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
-.sub{max-width:600px;color:var(--muted);font-size:.94rem;margin-bottom:6px}
-.meta{margin-top:20px;font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.sub{max-width:580px;color:var(--muted);font-size:.92rem;margin-bottom:6px}
+.meta{margin-top:18px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 .meta span{color:var(--amber)}
-.btn-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
-.btn{padding:11px 22px;border:1px solid var(--gold);border-radius:24px;color:var(--amber2);text-decoration:none;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(232,166,76,.06);transition:.25s}
+.btn-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.btn{padding:11px 22px;border:1px solid var(--gold);border-radius:24px;color:var(--amber2);text-decoration:none;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(232,166,76,.06);transition:.25s}
 .btn:hover{background:rgba(232,166,76,.16);transform:translateY(-2px)}
 .btn.solid{background:linear-gradient(135deg,var(--amber),var(--crimson));color:#100b08;border:none;font-weight:700}
 
-/* FLYING SILHOUETTES IN HERO */
-.fly-hero{position:absolute;pointer-events:none;z-index:1}
-.fly-jentayu{top:14%;left:-180px;width:min(190px,36vw);opacity:.85;filter:drop-shadow(0 0 18px rgba(232,166,76,.45));animation:flyAcross 24s ease-in-out infinite}
-@keyframes flyAcross{0%{transform:translate(-10vw,20px) rotate(-4deg)}50%{transform:translate(55vw,-18px) rotate(3deg)}100%{transform:translate(120vw,15px) rotate(-4deg)}}
-.wing-l{transform-origin:96px 76px;animation:flapL 1.2s ease-in-out infinite}
-.wing-r{transform-origin:96px 76px;animation:flapR 1.2s ease-in-out infinite}
-@keyframes flapL{0%,100%{transform:rotate(0) scaleY(1)}50%{transform:rotate(-18deg) scaleY(.74)}}
-@keyframes flapR{0%,100%{transform:rotate(0) scaleY(1)}50%{transform:rotate(18deg) scaleY(.74)}}
-.hero-dragon{position:absolute;bottom:8%;right:-220px;width:min(360px,64vw);opacity:.8;filter:drop-shadow(0 0 22px rgba(111,82,181,.55));animation:dragonGlide 28s ease-in-out infinite;z-index:1}
-@keyframes dragonGlide{0%{transform:translateX(0) translateY(15px)}50%{transform:translateX(-65vw) translateY(-20px)}100%{transform:translateX(-130vw) translateY(10px)}}
-.serpent{animation:serp 4s ease-in-out infinite}
-@keyframes serp{0%,100%{transform:skewY(0) scaleY(1)}50%{transform:skewY(-4deg) scaleY(.93)}}
 .ember{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--amber2);box-shadow:0 0 8px var(--amber);opacity:.7;animation:rise linear infinite}
 @keyframes rise{0%{transform:translateY(15px);opacity:0}20%{opacity:.8}100%{transform:translateY(-95vh);opacity:0}}
 
-section{padding:54px 44px;max-width:960px;margin:0 auto}
-.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+section{padding:52px 40px;max-width:980px;margin:0 auto}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .sh .roman{font-family:Georgia,serif;font-size:1.9rem;color:var(--amber);line-height:1}
-.sh h2{font-size:1.5rem}
+.sh h2{font-size:1.45rem}
 .sh .count{margin-left:auto;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
-p.lead{font-size:.94rem;opacity:.9;margin-bottom:14px}
+p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
 
-/* GALERI SENI */
-.art-grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:20px}
-.art-card{
-  background:linear-gradient(180deg,rgba(22,17,34,.85),rgba(9,7,15,.96));
-  border:1px solid var(--border);border-radius:18px;overflow:hidden;
-  box-shadow:0 14px 40px rgba(0,0,0,.55);transition:.3s;
+/* POSTER EPIK */
+.poster-wrap{
+  position:relative;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(240,179,94,.35);
+  box-shadow:0 18px 50px rgba(0,0,0,.7);
+  max-width:560px;margin:0 auto;
 }
-.art-card:hover{border-color:var(--amber);transform:translateY(-3px)}
-.art-stage{
-  height:240px;position:relative;overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 65%,rgba(232,166,76,.14),transparent 65%),
-    radial-gradient(ellipse at 20% 20%,rgba(111,82,181,.16),transparent 55%),
-    linear-gradient(180deg,#0d0a16,#06050a);
-  border-bottom:1px solid var(--border);
+.poster-wrap img{
+  width:100%;display:block;
+  animation:posterBreath 8s ease-in-out infinite;
+}
+@keyframes posterBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.poster-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%,rgba(232,166,76,.18),transparent 65%);
+  animation:glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse{0%,100%{opacity:.35}50%{opacity:.8}}
+.poster-cap{
+  text-align:center;font-size:.82rem;color:var(--muted);
+  margin-top:12px;font-style:italic;
+}
+
+/* GALERI DENGAN POTONGAN CSS DARI GRID 3x3 */
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:20px}
+.char-card{
+  background:linear-gradient(180deg,rgba(22,17,34,.85),rgba(9,7,15,.96));
+  border:1px solid var(--border);border-radius:16px;overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.55);transition:.3s;
+}
+.char-card:hover{border-color:var(--amber);transform:translateY(-4px)}
+.char-img{
+  aspect-ratio:1/1;width:100%;
+  background-image:url('grid.png');
+  background-size:310% 310%;
+  background-repeat:no-repeat;
+  transition:background-size .5s ease,filter .5s ease;
+  filter:contrast(1.05);
+}
+.char-card:hover .char-img{
+  background-size:322% 322%;
+  filter:contrast(1.15) brightness(1.08);
+}
+/* 9 posisi grid 3x3 */
+.pos-1{background-position:0% 0%}
+.pos-2{background-position:50% 0%}
+.pos-3{background-position:100% 0%}
+.pos-4{background-position:0% 50%}
+.pos-5{background-position:50% 50%}
+.pos-6{background-position:100% 50%}
+.pos-7{background-position:0% 100%}
+.pos-8{background-position:50% 100%}
+.pos-9{background-position:100% 100%}
+
+.char-gif-box{
+  aspect-ratio:1/1;width:100%;overflow:hidden;background:#0d0a16;
   display:flex;align-items:center;justify-content:center;
 }
-.art-stage svg{width:100%;height:100%}
-.art-info{padding:20px 22px}
-.art-info h3{font-size:1.25rem;color:var(--amber2);margin-bottom:4px}
-.art-info .role{font-size:.7rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--crimson);margin-bottom:8px}
-.art-info p{font-size:.9rem;opacity:.88}
+.char-gif-box img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* Animasi SVG Seni */
-@keyframes flapWing{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
-@keyframes flapWingR{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
-.w-slow-l{transform-origin:150px 110px;animation:flapWing 2.6s ease-in-out infinite}
-.w-slow-r{transform-origin:150px 110px;animation:flapWingR 2.6s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:.55;transform:scale(.98)}50%{opacity:.95;transform:scale(1.03)}}
-.glow-pulse{animation:breathe 2.4s ease-in-out infinite;transform-origin:center}
-@keyframes gallop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-.horse-run{animation:gallop 1.3s ease-in-out infinite}
-@keyframes clash{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg) translateX(4px)}}
-.clash-l{transform-origin:110px 160px;animation:clash 2.2s ease-in-out infinite}
-.clash-r{transform-origin:190px 160px;animation:clash 2.2s ease-in-out infinite reverse}
-@keyframes nagaFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.015)}}
-.naga-anim{animation:nagaFloat 3.2s ease-in-out infinite;transform-origin:center}
-@keyframes arrowShoot{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(55px,-42px);opacity:0}}
-.arrow-anim{animation:arrowShoot 2s ease-out infinite}
-@keyframes mist{0%,100%{opacity:.35;transform:translateX(-8px)}50%{opacity:.75;transform:translateX(8px)}}
-.mist-anim{animation:mist 4s ease-in-out infinite}
-@keyframes veil{0%,100%{transform:skewX(0deg)}50%{transform:skewX(4deg)}}
-.veil-anim{transform-origin:150px 40px;animation:veil 3.6s ease-in-out infinite}
+.char-info{padding:16px 18px}
+.char-info h3{font-size:1.12rem;color:var(--amber2);margin-bottom:4px}
+.char-info .role{font-size:.68rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--crimson);margin-bottom:8px}
+.char-info p{font-size:.86rem;opacity:.88}
 
-.era{background:linear-gradient(120deg,rgba(232,166,76,.09),rgba(111,82,181,.09));border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 14px 14px 0;padding:18px 20px;margin-bottom:24px}
-.era h3{color:var(--amber2);font-size:1.04rem;margin-bottom:6px}
+.era{background:linear-gradient(120deg,rgba(232,166,76,.09),rgba(111,82,181,.09));border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 14px 14px 0;padding:18px 20px;margin-bottom:22px}
+.era h3{color:var(--amber2);font-size:1rem;margin-bottom:6px}
 .era p{font-size:.9rem;opacity:.9;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.grid12{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
 .kcard{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
 .kcard.active{border-color:var(--amber);background:linear-gradient(135deg,rgba(232,166,76,.14),rgba(111,82,181,.08))}
 .kcard .r{font-family:Georgia,serif;font-size:1.15rem;color:var(--amber)}
 .kcard .n{font-size:.8rem;margin-top:3px}
 .kcard .c{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:5px}
-.appx{background:rgba(111,82,181,.07);border:1px solid rgba(111,82,181,.24);border-radius:14px;padding:16px 18px;margin-top:18px}
-.appx h3{color:#c9b8f0;font-size:.95rem;margin-bottom:6px}
-.appx div{padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:.84rem}
-.appx div:last-child{border:none}
-.appx strong{color:var(--amber2)}
 .event{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:16px;position:relative;overflow:hidden}
 .event::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--crimson));opacity:.6}
 .eh{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:6px}
-.en{font-family:Georgia,serif;color:var(--amber);font-size:.92rem}
-.et{font-size:1.1rem;font-family:Georgia,serif}
+.en{font-family:Georgia,serif;color:var(--amber);font-size:.9rem}
+.et{font-size:1.08rem;font-family:Georgia,serif}
 .eb{font-size:.9rem;opacity:.88}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.08)}
-.chip{font-size:.7rem;padding:4px 10px;border-radius:18px;background:rgba(232,166,76,.08);border:1px solid rgba(232,166,76,.2);color:var(--amber2)}
-.chip.v{background:rgba(111,82,181,.1);border-color:rgba(111,82,181,.25);color:#c9b8f0}
 .man{background:linear-gradient(160deg,rgba(255,245,225,.04),rgba(15,12,24,.6));border:1px solid rgba(232,166,76,.26);border-radius:16px;padding:22px 24px;margin:18px 0 28px}
 .man .tag{font-size:.64rem;letter-spacing:3px;text-transform:uppercase;color:var(--crimson);margin-bottom:6px}
-.man h3{font-size:1.25rem;color:var(--amber2);margin-bottom:4px}
+.man h3{font-size:1.22rem;color:var(--amber2);margin-bottom:4px}
 .man .mm{font-size:.72rem;color:var(--muted);margin-bottom:14px;font-style:italic}
-.man p{font-family:Georgia,serif;font-size:.98rem;line-height:1.8;margin-bottom:11px;opacity:.95}
+.man p{font-family:Georgia,serif;font-size:.97rem;line-height:1.8;margin-bottom:11px;opacity:.95}
 .man p:last-child{margin-bottom:0}
 .pdf-box{background:rgba(232,166,76,.05);border:1px solid var(--gold);border-radius:16px;padding:22px;text-align:center;margin:20px 0}
-.pdf-box h3{color:var(--amber2);font-size:1.15rem;margin-bottom:8px}
-.pdf-box p{font-size:.88rem;color:var(--muted);margin-bottom:16px}
+.pdf-box h3{color:var(--amber2);font-size:1.12rem;margin-bottom:8px}
+.pdf-box p{font-size:.86rem;color:var(--muted);margin-bottom:16px}
 .pdf-frame{width:100%;height:80vh;border:1px solid var(--border);border-radius:12px;background:#0d0a16;margin-top:14px}
-.div{display:flex;align-items:center;justify-content:center;margin:30px 0;color:var(--amber);opacity:.45}
+.div{display:flex;align-items:center;justify-content:center;margin:28px 0;color:var(--amber);opacity:.45}
 .div::before,.div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .div span{padding:0 14px}
 footer{text-align:center;padding:36px 20px 60px;color:var(--muted);font-size:.76rem;border-top:1px solid var(--border);margin-top:28px}
 footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-bottom:4px}
 
 @media(max-width:900px){
-  html{scroll-padding-top:58px}
-  .sidebar{padding:9px 12px;position:sticky;top:0;display:flex;align-items:center;gap:8px;overflow-x:auto;white-space:nowrap;width:100%;height:50px;border-right:none;border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
-  .brand{font-size:.75rem;margin:0;flex-shrink:0}
-  .brand-sub,.nav-title{display:none}
+  html{scroll-padding-top:54px}
+  .sidebar{padding:9px 12px;position:sticky;top:0;display:flex;align-items:center;gap:8px;overflow-x:auto;white-space:nowrap;width:100%;height:48px;border-right:none;border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+  .brand{font-size:.74rem;margin:0;flex-shrink:0}
+  .brand-sub{display:none}
   .nav{display:flex;gap:5px}
   .nav a{padding:5px 9px;font-size:.72rem;border-left:none;border-radius:6px;flex-shrink:0}
   .main{margin-left:0}
-  section{padding:38px 16px}
-  .cover{min-height:calc(100vh - 50px);padding:36px 16px}
-  .ornament{width:105px;height:105px}
-  .art-stage{height:210px}
-  .event,.man,.era,.appx,.pdf-box{padding:16px 14px}
+  section{padding:36px 16px}
+  .cover{min-height:calc(100vh - 48px);padding:32px 16px}
+  .char-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .char-info{padding:12px}
+  .char-info h3{font-size:.95rem}
+  .char-info p{font-size:.78rem}
+  .event,.man,.era,.pdf-box{padding:16px 14px}
   .pdf-frame{height:65vh}
 }
+@media(max-width:460px){.char-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -178,11 +185,10 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
     <div class="brand">PemuisiSenja</div>
     <div class="brand-sub">Atlas Dunia</div>
   </div>
-  <div class="nav-title">Kandungan</div>
   <nav class="nav">
     <a href="#tentang">Tentang</a>
-    <a href="#peta">12 Kitab</a>
-    <a href="#galeri">Galeri Seni</a>
+    <a href="#poster">Poster Epik</a>
+    <a href="#galeri">9 Karakter</a>
     <a href="#pdfpenuh">PDF 148 Hlm</a>
     <a href="#kitab1">I · Zaman Purba</a>
   </nav>
@@ -192,52 +198,16 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
   <!-- COVER -->
   <div class="cover">
-    <div class="sky" id="sky">
-      <!-- Jentayu terbang -->
-      <svg class="fly-hero fly-jentayu" viewBox="0 0 220 190" fill="none">
-        <path d="M108 108 C96 138, 82 162, 60 176 C86 166, 104 146, 114 112 Z" fill="#8f3b4a" opacity=".85"/>
-        <path d="M112 110 C110 142, 108 166, 98 182 C120 168, 126 144, 120 112 Z" fill="#c4883e" opacity=".85"/>
-        <path d="M118 108 C136 138, 156 156, 176 166 C152 146, 136 126, 124 106 Z" fill="#59428f" opacity=".85"/>
-        <g class="wing-l">
-          <path d="M102 84 C72 40, 34 20, 8 34 C30 42, 40 62, 58 82 C38 82, 20 86, 10 96 C36 100, 66 98, 98 90 Z" fill="rgba(255,220,168,.92)" stroke="#e8a64c" stroke-width="1.5"/>
-        </g>
-        <g class="wing-r">
-          <path d="M108 84 C138 40, 178 20, 208 34 C184 42, 172 62, 152 82 C174 82, 192 86, 204 96 C176 100, 144 98, 112 90 Z" fill="rgba(255,220,168,.92)" stroke="#e8a64c" stroke-width="1.5"/>
-        </g>
-        <path d="M104 88 C92 72, 92 54, 104 44 C114 54, 118 72, 110 88 Z" fill="#ffdca8"/>
-        <path d="M104 44 L92 48 L104 54 L116 48 Z" fill="#e8a64c"/>
-        <circle cx="100" cy="48" r="1.8" fill="#0b0811"/>
-      </svg>
-
-      <!-- Naga gelap melintas -->
-      <svg class="fly-hero hero-dragon" viewBox="0 0 480 210" fill="none">
-        <g class="serpent">
-          <path d="M25 150 C80 195, 130 90, 195 128 C250 160, 285 74, 348 98 C386 112, 412 94, 438 82" stroke="#2b1e47" stroke-width="26" stroke-linecap="round"/>
-          <path d="M25 150 C80 195, 130 90, 195 128 C250 160, 285 74, 348 98 C386 112, 412 94, 438 82" stroke="#e8a64c" stroke-width="2.5" stroke-dasharray="7 10" opacity=".65"/>
-          <path d="M90 154 L98 126 L110 156 M145 118 L158 88 L168 124 M212 136 L226 104 L236 134 M272 96 L288 68 L296 98" stroke="#8f6fd6" stroke-width="3" fill="rgba(111,82,181,.25)"/>
-          <path d="M430 84 C448 64, 476 68, 482 84 C472 102, 444 100, 430 84 Z" fill="#3b2966" stroke="#ffdca8" stroke-width="1.5"/>
-          <path d="M452 66 C450 48, 464 40, 474 36 M466 68 C472 52, 486 48, 494 46" stroke="#e8a64c" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="462" cy="82" r="3.5" fill="#ffdca8"/>
-          <path d="M252 114 C222 55, 162 38, 128 68 C165 74, 188 94, 204 122 Z" fill="rgba(111,82,181,.38)" stroke="#e8a64c" stroke-width="1.8"/>
-        </g>
-      </svg>
-    </div>
-
+    <div class="sky" id="sky"></div>
     <div class="cover-content">
-      <svg class="ornament" viewBox="0 0 200 200" fill="none" stroke="currentColor">
-        <circle cx="100" cy="100" r="92" stroke-width="1" opacity=".6"/>
-        <circle cx="100" cy="100" r="74" stroke-width=".6" opacity=".5"/>
-        <circle cx="100" cy="100" r="44" stroke-width=".6" opacity=".4"/>
-        <path d="M100 6 L107 93 L194 100 L107 107 L100 194 L93 107 L6 100 L93 93 Z" stroke-width="1.2" fill="rgba(232,166,76,.08)"/>
-        <circle cx="100" cy="100" r="4" fill="currentColor" stroke="none"/>
-      </svg>
+      <img class="hero-bird" src="jentayu.gif" alt="Jentayu">
       <div class="kicker">Ensiklopedia Catatan</div>
       <h1>Atlas Dunia<br>Pemuisi Senja</h1>
       <p class="sub">Dari zaman makhluk purba hingga waris di zaman menara mencakar langit.</p>
       <p class="sub">Dua belas kitab hikayat · Kitab Kaum · Hikayat Tahun · salasilah · alam dan makhluk · pusaka · indeks nama</p>
       <div class="meta"><span>115</span> peristiwa · <span>12</span> kitab · <span>133</span> kisah · 16 Disember 2026</div>
       <div class="btn-wrap">
-        <a href="#galeri" class="btn solid">✦ Galeri Seni Hikayat</a>
+        <a href="#galeri" class="btn solid">✦ 9 Karakter Hikayat</a>
         <a href="#pdfpenuh" class="btn">📖 PDF 148 Halaman</a>
       </div>
     </div>
@@ -251,289 +221,112 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
 
   <div class="div"><span>✦</span></div>
 
-  <section id="peta">
-    <div class="sh"><span class="roman">XII</span><h2>Dua Belas Kitab</h2><span class="count">115 peristiwa</span></div>
-    <div class="grid">
-      <div class="kcard active"><div class="r">I</div><div class="n">Zaman purba</div><div class="c">12 peristiwa</div></div>
-      <div class="kcard"><div class="r">II</div><div class="n">Bukit Seguntang &amp; raja awal</div><div class="c">8 peristiwa</div></div>
-      <div class="kcard"><div class="r">III</div><div class="n">Sebelum Melaka</div><div class="c">9 peristiwa</div></div>
-      <div class="kcard"><div class="r">IV</div><div class="n">Melaka awal</div><div class="c">5 peristiwa</div></div>
-      <div class="kcard"><div class="r">V</div><div class="n">Kesultanan Melaka</div><div class="c">17 peristiwa</div></div>
-      <div class="kcard"><div class="r">VI</div><div class="n">Perang Bayang 1499</div><div class="c">6 peristiwa</div></div>
-      <div class="kcard"><div class="r">VII</div><div class="n">Kejatuhan Melaka</div><div class="c">8 peristiwa</div></div>
-      <div class="kcard"><div class="r">VIII</div><div class="n">Selepas Melaka</div><div class="c">6 peristiwa</div></div>
-      <div class="kcard"><div class="r">IX</div><div class="n">Negeri Sembilan abad ke-18</div><div class="c">5 peristiwa</div></div>
-      <div class="kcard"><div class="r">X</div><div class="n">Penjajahan &amp; perang</div><div class="c">10 peristiwa</div></div>
-      <div class="kcard"><div class="r">XI</div><div class="n">Zaman moden</div><div class="c">18 peristiwa</div></div>
-      <div class="kcard"><div class="r">XII</div><div class="n">Tanpa zaman tetap</div><div class="c">11 peristiwa</div></div>
+  <!-- POSTER EPIK -->
+  <section id="poster">
+    <div class="sh"><span class="roman">✧</span><h2>Poster Epik Atlas</h2><span class="count">Ukiran Dakwat</span></div>
+    <div class="poster-wrap">
+      <img src="poster.png" alt="Poster Epik Atlas Dunia PemuisiSenja">
+      <div class="poster-glow"></div>
     </div>
+    <p class="poster-cap">Jentayu, Garuda bersayap tujuh, Naga Purba, Mat Raya &amp; Mat Cincang, Semberani, Puteri Bunian, Raja Bersiong, Merong Mahawangsa dan Naga Hitam–Putih.</p>
   </section>
 
   <div class="div"><span>✦</span></div>
 
-  <!-- GALERI SENI BARU -->
+  <!-- GALERI 9 KARAKTER -->
   <section id="galeri">
-    <div class="sh"><span class="roman">✧</span><h2>Galeri Ukiran Hikayat</h2><span class="count">Seni Siluet &amp; Dakwat</span></div>
-    <p class="lead">Versi baru: siluet gelap, sayap berlapis, sisik naga, kabus senja dan cahaya emas/darah — bukan lagi bentuk geometri kosong.</p>
+    <div class="sh"><span class="roman">9</span><h2>Galeri Karakter Hikayat</h2><span class="count">Animasi + Ukiran</span></div>
+    <p class="lead">Jentayu bergerak dengan GIF penuh; 8 karakter lain dipotong terus daripada papan ukiran 3×3 kau.</p>
 
-    <div class="art-grid">
+    <div class="char-grid">
 
-      <!-- 1. GARUDA 7 SAYAP -->
-      <div class="art-card">
-        <div class="art-stage">
-          <svg viewBox="0 0 300 220" fill="none">
-            <defs>
-              <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#e8a64c" stop-opacity=".45"/>
-                <stop offset="60%" stop-color="#b83243" stop-opacity=".18"/>
-                <stop offset="100%" stop-color="#07060b" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="wingDark" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#2a1320"/><stop offset="100%" stop-color="#0e0914"/>
-              </linearGradient>
-            </defs>
-            <circle cx="150" cy="115" r="95" fill="url(#fireGlow)" class="glow-pulse"/>
-            <!-- 7 lapis sayap kiri & kanan -->
-            <g class="w-slow-l">
-              <path d="M142 105 L18 32 L52 66 L28 72 L64 88 L40 96 L82 108 L142 118 Z" fill="url(#wingDark)" stroke="#e8a64c" stroke-width="1.2"/>
-              <path d="M142 98 L46 12 L76 56 L54 58 L88 78 L66 84 L100 100 L142 110 Z" fill="#3a1828" stroke="#ffdca8" stroke-width="1"/>
-              <path d="M144 90 L86 8 L106 48 L90 50 L116 72 L142 102 Z" fill="#53203a" stroke="#e8a64c" stroke-width="1"/>
-            </g>
-            <g class="w-slow-r">
-              <path d="M158 105 L282 32 L248 66 L272 72 L236 88 L260 96 L218 108 L158 118 Z" fill="url(#wingDark)" stroke="#e8a64c" stroke-width="1.2"/>
-              <path d="M158 98 L254 12 L224 56 L246 58 L212 78 L234 84 L200 100 L158 110 Z" fill="#3a1828" stroke="#ffdca8" stroke-width="1"/>
-              <path d="M156 90 L214 8 L194 48 L210 50 L184 72 L158 102 Z" fill="#53203a" stroke="#e8a64c" stroke-width="1"/>
-            </g>
-            <!-- Badan & kepala helang -->
-            <path d="M150 74 L166 110 L158 172 L142 172 L134 110 Z" fill="#170e1c" stroke="#ffdca8" stroke-width="1.2"/>
-            <path d="M138 118 L120 134 L128 154 L142 140 Z" fill="#241226" stroke="#e8a64c" stroke-width="1"/>
-            <path d="M162 118 L180 134 L172 154 L158 140 Z" fill="#241226" stroke="#e8a64c" stroke-width="1"/>
-            <path d="M150 32 C164 32, 174 44, 172 58 L190 66 L170 72 C166 82, 156 88, 150 88 C142 88, 132 82, 128 70 L108 66 L128 58 C126 44, 136 32, 150 32 Z" fill="#1f111f" stroke="#e8a64c" stroke-width="1.5"/>
-            <path d="M174 68 C184 70, 192 76, 186 82 C178 80, 172 76, 170 72 Z" fill="#ffdca8"/>
-            <circle cx="156" cy="56" r="2.5" fill="#ffdca8"/>
-            <path d="M150 28 L144 12 L152 20 L158 8 L160 26" stroke="#e8a64c" stroke-width="2" fill="none"/>
-          </svg>
+      <!-- 1 JENTAYU GIF -->
+      <div class="char-card">
+        <div class="char-gif-box"><img src="jentayu.gif" alt="Jentayu"></div>
+        <div class="char-info">
+          <h3>Jentayu</h3>
+          <div class="role">Dicipta dari Sejuk &amp; Seimbang</div>
+          <p>Burung agung yang menentang kesombongan Garuda; sayap sucinya gugur seperti embun demi menyelamatkan armada damai.</p>
         </div>
-        <div class="art-info">
+      </div>
+
+      <!-- 2 GARUDA -->
+      <div class="char-card">
+        <div class="char-img pos-2"></div>
+        <div class="char-info">
           <h3>Garuda Bersayap Tujuh</h3>
-          <div class="role">Penjaga Langit · Sombong &amp; Takbur</div>
-          <p>Bersumpah di balai Nabi Sulaiman untuk menggagalkan perdamaian Rom–China. Turun dengan bara dan ribut menyerang Merong Mahawangsa.</p>
+          <div class="role">Penjaga Langit · Sombong</div>
+          <p>Bersumpah di hadapan Nabi Sulaiman menggagalkan perkahwinan putera Rom–China dengan bara dan ribut.</p>
         </div>
       </div>
 
-      <!-- 2. MERONG MAHAWANGSA & PANAH WARISAN -->
-      <div class="art-card">
-        <div class="art-stage">
-          <svg viewBox="0 0 300 220" fill="none">
-            <defs>
-              <radialGradient id="skyBurst" cx="68%" cy="28%" r="45%">
-                <stop offset="0%" stop-color="#ffdca8" stop-opacity=".85"/>
-                <stop offset="45%" stop-color="#e8a64c" stop-opacity=".25"/>
-                <stop offset="100%" stop-color="#07060b" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="300" height="220" fill="url(#skyBurst)" class="glow-pulse"/>
-            <!-- Ombak & haluan kapal -->
-            <path d="M0 188 C40 176, 80 196, 120 186 C160 176, 205 196, 250 184 C275 178, 290 184, 300 180 L300 220 L0 220 Z" fill="#120e1c"/>
-            <path d="M18 186 C55 178, 90 190, 130 182" stroke="#e8a64c" stroke-width="1.2" opacity=".55"/>
-            <path d="M70 188 L118 188 L108 204 L80 204 Z" fill="#23182e" stroke="#e8a64c" stroke-width="1"/>
-            <!-- Siluet Merong -->
-            <path d="M96 186 L102 118 L118 104 L132 116 L136 186 Z" fill="#1a1224" stroke="#ffdca8" stroke-width="1"/>
-            <!-- Destar / mahkota -->
-            <path d="M106 104 C112 90, 124 90, 130 104 L138 98 L124 82 L110 84 L98 98 Z" fill="#e8a64c"/>
-            <!-- Lengan & busur -->
-            <path d="M118 116 L158 96 L166 106 L128 132 Z" fill="#1a1224" stroke="#e8a64c" stroke-width="1.2"/>
-            <path d="M162 62 C182 88, 182 122, 158 146" stroke="#ffdca8" stroke-width="2.4" fill="none"/>
-            <path d="M162 62 L162 146" stroke="#e8a64c" stroke-width="1" opacity=".6"/>
-            <!-- Panah bercahaya meluncur -->
-            <g class="arrow-anim">
-              <line x1="150" y1="104" x2="188" y2="66" stroke="#ffdca8" stroke-width="2.5"/>
-              <path d="M188 66 L176 70 L182 78 Z" fill="#ffdca8"/>
-              <path d="M188 66 L210 44" stroke="#ffdca8" stroke-width="1" stroke-dasharray="3 4" opacity=".75"/>
-            </g>
-            <!-- Bayang Jentayu lahir dari panah -->
-            <path d="M216 38 C204 28, 196 34, 200 44 C208 50, 224 48, 232 36 C238 28, 248 32, 244 42" stroke="#ffdca8" stroke-width="1.4" fill="rgba(255,220,168,.22)"/>
-          </svg>
-        </div>
-        <div class="art-info">
-          <h3>Merong Mahawangsa</h3>
-          <div class="role">Raja Rom · Pengasas Langkasuka</div>
-          <p>Berdiri di haluan dengan panah warisan pusaka. Daripada cahayanya lahir Jentayu putih bersih, lalu bersama gergasi membina Langkasuka.</p>
+      <!-- 3 NAGA PURBA -->
+      <div class="char-card">
+        <div class="char-img pos-3"></div>
+        <div class="char-info">
+          <h3>Naga Purba Gunung Laut</h3>
+          <div class="role">Penguasa Ombak &amp; Puncak</div>
+          <p>Naga gergasi berlingkar di puncak gunung batu sambil badai dan kapal layar Melayu melintas di bawah.</p>
         </div>
       </div>
 
-      <!-- 3. MAT RAYA & MAT CINCANG -->
-      <div class="art-card">
-        <div class="art-stage">
-          <svg viewBox="0 0 300 220" fill="none">
-            <defs>
-              <radialGradient id="rift" cx="50%" cy="78%" r="50%">
-                <stop offset="0%" stop-color="#e8a64c" stop-opacity=".7"/>
-                <stop offset="55%" stop-color="#b83243" stop-opacity=".25"/>
-                <stop offset="100%" stop-color="#07060b" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <!-- Gunung & kabus -->
-            <path d="M0 180 L48 80 L92 140 L150 62 L208 142 L252 92 L300 180 Z" fill="#120e1c" stroke="#e8a64c" stroke-width=".8" opacity=".85"/>
-            <ellipse cx="150" cy="175" rx="120" ry="36" fill="url(#rift)" class="glow-pulse"/>
-            <!-- Dua gergasi bertarung -->
-            <g class="clash-l">
-              <circle cx="112" cy="72" r="15" fill="#1b1326" stroke="#e8a64c" stroke-width="1.2"/>
-              <path d="M78 174 L86 98 C92 88, 128 88, 134 100 L142 174 Z" fill="#171020" stroke="#ffdca8" stroke-width="1.2"/>
-              <path d="M130 112 L166 126 L160 142 L128 132 Z" fill="#20152c" stroke="#e8a64c" stroke-width="1.2"/>
-            </g>
-            <g class="clash-r">
-              <circle cx="188" cy="72" r="15" fill="#1b1326" stroke="#e8a64c" stroke-width="1.2"/>
-              <path d="M158 174 L166 100 C172 88, 208 88, 214 98 L222 174 Z" fill="#171020" stroke="#ffdca8" stroke-width="1.2"/>
-              <path d="M168 112 L132 126 L138 142 L170 132 Z" fill="#20152c" stroke="#e8a64c" stroke-width="1.2"/>
-            </g>
-            <!-- Retak emas -->
-            <path d="M60 188 L95 176 L130 190 L165 178 L200 190 L240 176" stroke="#e8a64c" stroke-width="2.2" fill="none" class="glow-pulse"/>
-          </svg>
-        </div>
-        <div class="art-info">
+      <!-- 4 MAT RAYA & CINCANG -->
+      <div class="char-card">
+        <div class="char-img pos-4"></div>
+        <div class="char-info">
           <h3>Mat Raya &amp; Mat Cincang</h3>
           <div class="role">Gergasi Langkawi · Menjadi Gunung</div>
-          <p>Berperang kerana fitnah bisikan makhluk gelap bermata satu. Mat Sawar hentak tongkat tiga kali; kedua-duanya rela menjadi pasak dan gunung.</p>
+          <p>Beradu tenaga hingga urat dan daging mereka bertukar menjadi akar bumi dan gunung kerana fitnah makhluk bermata satu.</p>
         </div>
       </div>
 
-      <!-- 4. SEMBERANI -->
-      <div class="art-card">
-        <div class="art-stage">
-          <svg viewBox="0 0 300 220" fill="none">
-            <defs>
-              <radialGradient id="moonGlow" cx="50%" cy="45%" r="45%">
-                <stop offset="0%" stop-color="#ffdca8" stop-opacity=".35"/>
-                <stop offset="100%" stop-color="#07060b" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="150" cy="105" r="95" fill="url(#moonGlow)" class="glow-pulse"/>
-            <g class="horse-run">
-              <!-- Sayap besar kuda putih -->
-              <path d="M146 92 C105 36, 58 22, 28 46 C64 52, 86 72, 110 96 Z" fill="rgba(255,220,168,.32)" stroke="#ffdca8" stroke-width="1.5"/>
-              <path d="M148 92 C112 46, 72 36, 46 56 C76 60, 94 76, 114 96 Z" fill="rgba(255,220,168,.25)" stroke="#e8a64c" stroke-width="1.2"/>
-              <!-- Badan kuda melompat -->
-              <path d="M84 120 C92 92, 148 86, 182 98 C196 104, 204 116, 194 128 C176 138, 146 132, 122 134 C102 136, 82 132, 84 120 Z" fill="#d8cfc0" stroke="#ffdca8" stroke-width="1.4"/>
-              <!-- Leher & kepala kuda -->
-              <path d="M174 104 C188 78, 204 68, 220 74 C218 88, 208 102, 190 116 Z" fill="#e8dfd0" stroke="#ffdca8" stroke-width="1.4"/>
-              <!-- Rambut api -->
-              <path d="M182 82 C170 64, 154 68, 146 84 C160 86, 170 94, 176 102" stroke="#e8a64c" stroke-width="3" fill="none"/>
-              <!-- Kaki melompat -->
-              <path d="M96 128 L58 158 M112 132 L82 168 M168 128 L204 154 M184 124 L224 142" stroke="#d8cfc0" stroke-width="5" stroke-linecap="round"/>
-              <!-- Ekor -->
-              <path d="M88 114 C62 102, 44 116, 34 136" stroke="#ffdca8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-            </g>
-          </svg>
-        </div>
-        <div class="art-info">
+      <!-- 5 SEMBERANI -->
+      <div class="char-card">
+        <div class="char-img pos-5"></div>
+        <div class="char-info">
           <h3>Semberani</h3>
-          <div class="role">Kuda Putih Bersayap · Warisan Iskandar &amp; Raja Suran</div>
-          <p>Tinggal seekor selepas sayap semua semberani ditanggalkan Nabi Sulaiman. Dilihat Kesuma di lereng bukit Perlis, diwarisi Tok Rani.</p>
+          <div class="role">Kuda Putih Bersayap</div>
+          <p>Tinggal seekor selepas sayap semua semberani ditanggalkan; diwarisi Iskandar Zulkarnain, Raja Suran hingga Tok Rani di Perlis.</p>
         </div>
       </div>
 
-      <!-- 5. PUTERI BUNIAN / MAMBANG SARI -->
-      <div class="art-card">
-        <div class="art-stage">
-          <svg viewBox="0 0 300 220" fill="none">
-            <defs>
-              <radialGradient id="geligaGlow" cx="50%" cy="52%" r="42%">
-                <stop offset="0%" stop-color="#e8a64c" stop-opacity=".75"/>
-                <stop offset="50%" stop-color="#6f52b5" stop-opacity=".25"/>
-                <stop offset="100%" stop-color="#07060b" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="150" cy="115" r="96" fill="url(#geligaGlow)" class="glow-pulse"/>
-            <!-- Naga putih melingkar di air -->
-            <path d="M24 186 C72 156, 106 198, 152 172 C194 148, 234 190, 276 166" stroke="#dcd4c6" stroke-width="9" stroke-linecap="round" opacity=".82"/>
-            <path d="M24 186 C72 156, 106 198, 152 172 C194 148, 234 190, 276 166" stroke="#e8a64c" stroke-width="1.5" stroke-dasharray="6 8" opacity=".7"/>
-            <!-- Ombak tasik -->
-            <path d="M0 198 C50 188, 100 204, 150 194 C200 184, 250 202, 300 192 L300 220 L0 220 Z" fill="#120e1c"/>
-            <!-- Siluet Puteri & veil -->
-            <g class="veil-anim">
-              <path d="M150 30 C164 30, 174 44, 170 62 C190 94, 184 138, 212 176 C176 166, 160 142, 152 118 L148 118 C140 142, 124 166, 88 176 C116 138, 110 94, 130 62 C126 44, 136 30, 150 30 Z" fill="rgba(111,82,181,.36)" stroke="#ffdca8" stroke-width="1.2"/>
-            </g>
-            <circle cx="150" cy="58" r="11" fill="#1c1329" stroke="#ffdca8" stroke-width="1.2"/>
-            <path d="M138 56 C142 42, 158 42, 162 56" fill="#120d1a"/>
-            <!-- Geliga di tapak tangan -->
-            <circle cx="150" cy="112" r="6" fill="#ffdca8" class="glow-pulse"/>
-            <path d="M150 116 L134 130 L150 144 L166 130 Z" fill="rgba(111,82,181,.35)" stroke="#e8a64c" stroke-width="1"/>
-          </svg>
-        </div>
-        <div class="art-info">
+      <!-- 6 PUTERI BUNIAN -->
+      <div class="char-card">
+        <div class="char-img pos-6"></div>
+        <div class="char-info">
           <h3>Puteri Bunian / Mambang Sari</h3>
           <div class="role">Penjaga Air &amp; Geliga Senja</div>
-          <p>Penjaga Tasik Dayang Bunting bersama naga putih &amp; kura-kura. Menyelamatkan Kamel di sungai dengan sebutir geliga kecil yang memutar masa.</p>
+          <p>Muncul bersama naga putih di tasik dan sungai; meletakkan sebutir geliga kecil yang memutar masa ribuan tahun dahulu.</p>
         </div>
       </div>
 
-      <!-- 6. RAJA BERSIONG -->
-      <div class="art-card">
-        <div class="art-stage">
-          <svg viewBox="0 0 300 220" fill="none">
-            <defs>
-              <radialGradient id="bloodMist" cx="50%" cy="55%" r="48%">
-                <stop offset="0%" stop-color="#b83243" stop-opacity=".55"/>
-                <stop offset="55%" stop-color="#5e1624" stop-opacity=".22"/>
-                <stop offset="100%" stop-color="#07060b" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="150" cy="120" rx="110" ry="75" fill="url(#bloodMist)" class="mist-anim"/>
-            <!-- Siluet raja berjubah -->
-            <path d="M96 194 L108 96 L132 80 L168 80 L192 96 L204 194 Z" fill="#130b14" stroke="#b83243" stroke-width="1.4"/>
-            <!-- Kolar tinggi & destar -->
-            <path d="M108 96 L92 60 L126 78 L150 46 L174 78 L208 60 L192 96 Z" fill="#23121e" stroke="#e8a64c" stroke-width="1.2"/>
-            <path d="M134 80 L126 34 L150 56 L174 34 L166 80 Z" fill="#e8a64c"/>
-            <!-- Mata & taring -->
-            <circle cx="138" cy="102" r="2.6" fill="#ffdca8"/>
-            <circle cx="162" cy="102" r="2.6" fill="#ffdca8"/>
-            <path d="M138 120 L134 136 L142 120 M162 120 L166 136 L158 120" fill="#fff2df"/>
-            <!-- Kabus & percikan darah -->
-            <path d="M40 160 C66 146, 92 164, 118 154" stroke="#b83243" stroke-width="2" fill="none" class="mist-anim"/>
-            <path d="M182 154 C208 164, 234 146, 260 160" stroke="#b83243" stroke-width="2" fill="none" class="mist-anim"/>
-          </svg>
-        </div>
-        <div class="art-info">
+      <!-- 7 RAJA BERSIONG -->
+      <div class="char-card">
+        <div class="char-img pos-7"></div>
+        <div class="char-info">
           <h3>Raja Bersiong</h3>
-          <div class="role">Waris Merong Mahawangsa · Kedah</div>
-          <p>Nafsu mengubah selera baginda hingga berkuah darah dan bertaring panjang. Rakyat bangkit mengepung istana pada malam tujuh likur; baginda melarikan diri ke belantara.</p>
+          <div class="role">Waris Merong · Kedah</div>
+          <p>Ditawan nafsu hingga bertaring panjang; rakyat bangkit mengepung istana pada malam tujuh likur.</p>
         </div>
       </div>
 
-      <!-- 7. NAGA HITAM & NAGA PUTIH -->
-      <div class="art-card">
-        <div class="art-stage">
-          <svg viewBox="0 0 320 220" fill="none">
-            <defs>
-              <radialGradient id="duoGlow" cx="50%" cy="50%" r="48%">
-                <stop offset="0%" stop-color="#6f52b5" stop-opacity=".38"/>
-                <stop offset="60%" stop-color="#e8a64c" stop-opacity=".12"/>
-                <stop offset="100%" stop-color="#07060b" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="160" cy="110" r="96" fill="url(#duoGlow)" class="glow-pulse"/>
-            <g class="naga-anim">
-              <!-- Naga Hitam (lengkung atas) -->
-              <path d="M28 142 C72 64, 118 158, 168 88 C196 48, 236 52, 268 76" stroke="#1e1433" stroke-width="18" stroke-linecap="round"/>
-              <path d="M28 142 C72 64, 118 158, 168 88 C196 48, 236 52, 268 76" stroke="#8f6fd6" stroke-width="2.2" stroke-dasharray="6 9"/>
-              <path d="M258 72 C276 54, 298 62, 300 76 C288 92, 266 88, 258 72 Z" fill="#271a44" stroke="#b89ef2" stroke-width="1.2"/>
-              <path d="M278 56 L284 38 M290 60 L302 44" stroke="#b89ef2" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="282" cy="72" r="2.5" fill="#ffdca8"/>
-
-              <!-- Naga Putih (lengkung bawah) -->
-              <path d="M292 150 C246 198, 198 112, 148 162 C118 192, 78 186, 46 160" stroke="#d8cfc0" stroke-width="15" stroke-linecap="round" opacity=".9"/>
-              <path d="M292 150 C246 198, 198 112, 148 162 C118 192, 78 186, 46 160" stroke="#e8a64c" stroke-width="2" stroke-dasharray="5 8"/>
-              <path d="M56 156 C38 142, 16 148, 14 162 C26 178, 48 174, 56 156 Z" fill="#e6dfd0" stroke="#e8a64c" stroke-width="1.2"/>
-              <path d="M36 142 L30 124 M24 146 L12 132" stroke="#e8a64c" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="34" cy="156" r="2.5" fill="#b83243"/>
-            </g>
-          </svg>
+      <!-- 8 MERONG MAHAWANGSA -->
+      <div class="char-card">
+        <div class="char-img pos-8"></div>
+        <div class="char-info">
+          <h3>Merong Mahawangsa</h3>
+          <div class="role">Raja Rom · Pengasas Langkasuka</div>
+          <p>Memanah panah warisan ke langit lalu melahirkan Jentayu; bersama gergasi membina negeri Langkasuka.</p>
         </div>
-        <div class="art-info">
+      </div>
+
+      <!-- 9 NAGA HITAM & PUTIH -->
+      <div class="char-card">
+        <div class="char-img pos-9"></div>
+        <div class="char-info">
           <h3>Naga Hitam &amp; Naga Putih</h3>
-          <div class="role">Gerhanapuri · Langit &amp; Laut Dalam</div>
-          <p>Lima naga hitam mengepung putera penunggang naga hijau; naga putih menerpa menyelamatkan puteri bunian sebelum mereka jatuh terbakar.</p>
+          <div class="role">Gerhanapuri · Langit &amp; Laut</div>
+          <p>Naga hitam mengepung putera penunggang naga hijau; naga putih menyelamatkan puteri bunian di udara.</p>
         </div>
       </div>
 
@@ -547,7 +340,7 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
     <div class="sh"><span class="roman">148</span><h2>Dokumen Penuh (PDF)</h2><span class="count">148 halaman</span></div>
     <div class="pdf-box">
       <h3>Atlas Dunia PemuisiSenja — Hikayat 1–148</h3>
-      <p>Pastikan fail PDF 5.31MB telah di-upload ke dalam repo <code>Atlas</code> dengan nama tepat <code>Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf</code>.</p>
+      <p>Semua 148 halaman asal termasuk lukisan, peta, kitab II–XII, Kitab Kaum &amp; Lampiran.</p>
       <div class="btn-wrap">
         <a class="btn solid" target="_blank" href="Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf">📖 Buka PDF Penuh</a>
         <a class="btn" target="_blank" href="Atlas-Dunia-PemuisiSenja-Hikayat-1-148_compressed.pdf">⬇ Muat Turun</a>
