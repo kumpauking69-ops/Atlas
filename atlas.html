@@ -2,14 +2,14 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Atlas Dunia PemuisiSenja</title>
 <style>
 :root{
   --bg:#07060b;--panel:rgba(255,255,255,.03);--border:rgba(240,179,94,.2);
   --amber:#e8a64c;--amber2:#ffdca8;--crimson:#b83243;--violet:#6f52b5;
   --text:#ece6da;--muted:#9a92a2;--gold:rgba(232,166,76,.4);
-  --font-scale:1;
+  --font-scale:1.05;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -55,14 +55,14 @@ h1,h2,h3{font-family:Georgia,'Palatino Linotype',serif;font-weight:600}
 .ember{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--amber2);box-shadow:0 0 8px var(--amber);opacity:.7;animation:rise linear infinite}
 @keyframes rise{0%{transform:translateY(15px);opacity:0}20%{opacity:.8}100%{transform:translateY(-95vh);opacity:0}}
 
-section{padding:52px 40px;max-width:1000px;margin:0 auto}
-.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.sh .roman{font-family:Georgia,serif;font-size:1.9rem;color:var(--amber);line-height:1}
-.sh h2{font-size:1.45rem}
+section{padding:48px 36px;max-width:960px;margin:0 auto}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.sh .roman{font-family:Georgia,serif;font-size:1.85rem;color:var(--amber);line-height:1}
+.sh h2{font-size:1.4rem}
 .sh .count{margin-left:auto;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
-p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
+p.lead{font-size:.92rem;opacity:.9;margin-bottom:14px}
 
-/* PEMBACA TEKS 148 HALAMAN */
+/* TOOLBAR BACAAN */
 .reader-toolbar{
   display:flex;flex-direction:column;gap:10px;
   background:rgba(22,17,34,.92);border:1px solid var(--border);
@@ -82,25 +82,28 @@ p.lead{font-size:.93rem;opacity:.9;margin-bottom:14px}
   width:64px;text-align:center;background:#0d0a16;color:var(--amber2);
   border:1px solid var(--border);border-radius:8px;padding:7px;font-size:.85rem;
 }
-.book-text{display:flex;flex-direction:column;gap:14px}
+
+/* KAD BACAAN — SAMA MACAM SCREENSHOT */
+.book-text{display:flex;flex-direction:column;gap:16px}
 .page-card{
-  background:linear-gradient(160deg,rgba(255,245,225,.035),rgba(15,12,24,.7));
-  border:1px solid var(--border);
-  border-radius:14px;padding:20px 22px;
-  transition:background .25s, color .25s;
+  background:linear-gradient(160deg,rgba(255,245,225,.045),rgba(15,12,24,.65));
+  border:1px solid rgba(232,166,76,.28);
+  border-radius:16px;padding:22px 24px;
+  transition:background .25s,color .25s;
 }
 body.paper-mode .page-card{
   background:#f6f0e4;color:#1e1712;border-color:#d6c3a1;
 }
 body.paper-mode .page-card .p-num{color:#9a5b13}
 .page-card .p-num{
-  font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
-  color:var(--amber);margin-bottom:8px;font-family:Georgia,serif;font-weight:700;
+  font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--crimson);margin-bottom:10px;font-family:Georgia,serif;font-weight:700;
 }
 .page-card .p-body{
   font-family:Georgia,'Palatino Linotype',serif;
-  font-size:calc(1rem * var(--font-scale));
-  line-height:1.85;white-space:pre-wrap;word-wrap:break-word;
+  font-size:calc(1.02rem * var(--font-scale));
+  line-height:1.82;opacity:.95;
+  white-space:pre-wrap;word-wrap:break-word;
 }
 .page-card.hidden{display:none}
 .book-loading{
@@ -108,17 +111,14 @@ body.paper-mode .page-card .p-num{color:#9a5b13}
   text-align:center;border:1px dashed var(--border);border-radius:14px;
 }
 
-/* POSTER EPIK */
+/* POSTER */
 .poster-wrap{
   position:relative;border-radius:18px;overflow:hidden;
   border:1px solid rgba(240,179,94,.35);
   box-shadow:0 18px 50px rgba(0,0,0,.7);
-  max-width:560px;margin:0 auto;
+  max-width:540px;margin:0 auto;
 }
-.poster-wrap img{
-  width:100%;display:block;
-  animation:posterBreath 8s ease-in-out infinite;
-}
+.poster-wrap img{width:100%;display:block;animation:posterBreath 8s ease-in-out infinite}
 @keyframes posterBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 .poster-glow{
   position:absolute;inset:0;pointer-events:none;
@@ -128,7 +128,7 @@ body.paper-mode .page-card .p-num{color:#9a5b13}
 @keyframes glowPulse{0%,100%{opacity:.35}50%{opacity:.8}}
 
 /* GALERI 9 KARAKTER */
-.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:20px}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:18px}
 .char-card{
   background:linear-gradient(180deg,rgba(22,17,34,.85),rgba(9,7,15,.96));
   border:1px solid var(--border);border-radius:16px;overflow:hidden;
@@ -140,30 +140,15 @@ body.paper-mode .page-card .p-num{color:#9a5b13}
   display:flex;align-items:center;justify-content:center;
 }
 .char-gif-box img{width:100%;height:100%;object-fit:cover;display:block}
-.char-info{padding:16px 18px}
-.char-info h3{font-size:1.12rem;color:var(--amber2);margin-bottom:4px}
-.char-info .role{font-size:.68rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--crimson);margin-bottom:8px}
-.char-info p{font-size:.86rem;opacity:.88}
+.char-info{padding:15px 16px}
+.char-info h3{font-size:1.08rem;color:var(--amber2);margin-bottom:4px}
+.char-info .role{font-size:.66rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--crimson);margin-bottom:8px}
+.char-info p{font-size:.84rem;opacity:.88}
 
-.era{background:linear-gradient(120deg,rgba(232,166,76,.09),rgba(111,82,181,.09));border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 14px 14px 0;padding:18px 20px;margin-bottom:22px}
-.era h3{color:var(--amber2);font-size:1rem;margin-bottom:6px}
-.era p{font-size:.9rem;opacity:.9;margin-bottom:8px}
-.event{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:16px;position:relative;overflow:hidden}
-.event::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--crimson));opacity:.6}
-.eh{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:6px}
-.en{font-family:Georgia,serif;color:var(--amber);font-size:.9rem}
-.et{font-size:1.08rem;font-family:Georgia,serif}
-.eb{font-size:.9rem;opacity:.88}
-.man{background:linear-gradient(160deg,rgba(255,245,225,.04),rgba(15,12,24,.6));border:1px solid rgba(232,166,76,.26);border-radius:16px;padding:22px 24px;margin:18px 0 28px}
-.man .tag{font-size:.64rem;letter-spacing:3px;text-transform:uppercase;color:var(--crimson);margin-bottom:6px}
-.man h3{font-size:1.22rem;color:var(--amber2);margin-bottom:4px}
-.man .mm{font-size:.72rem;color:var(--muted);margin-bottom:14px;font-style:italic}
-.man p{font-family:Georgia,serif;font-size:.97rem;line-height:1.8;margin-bottom:11px;opacity:.95}
-.man p:last-child{margin-bottom:0}
-.div{display:flex;align-items:center;justify-content:center;margin:28px 0;color:var(--amber);opacity:.45}
+.div{display:flex;align-items:center;justify-content:center;margin:26px 0;color:var(--amber);opacity:.45}
 .div::before,.div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .div span{padding:0 14px}
-footer{text-align:center;padding:36px 20px 60px;color:var(--muted);font-size:.76rem;border-top:1px solid var(--border);margin-top:28px}
+footer{text-align:center;padding:34px 20px 56px;color:var(--muted);font-size:.76rem;border-top:1px solid var(--border);margin-top:26px}
 footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-bottom:4px}
 
 @media(max-width:900px){
@@ -174,13 +159,13 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   .nav{display:flex;gap:5px}
   .nav a{padding:5px 9px;font-size:.72rem;border-left:none;border-radius:6px;flex-shrink:0}
   .main{margin-left:0}
-  section{padding:36px 14px}
+  section{padding:32px 14px}
   .cover{min-height:calc(100vh - 48px);padding:32px 16px}
   .char-grid{grid-template-columns:1fr 1fr;gap:12px}
   .char-info{padding:12px}
   .char-info h3{font-size:.95rem}
   .char-info p{font-size:.78rem}
-  .event,.man,.era,.page-card{padding:16px 14px}
+  .page-card{padding:20px 18px}
 }
 @media(max-width:460px){.char-grid{grid-template-columns:1fr}}
 </style>
@@ -197,8 +182,6 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
     <a href="#bacaweb">📖 148 Halaman</a>
     <a href="#galeri">Galeri Karakter</a>
     <a href="#poster">Poster Epik</a>
-    <a href="#tentang">Tentang</a>
-    <a href="#kitab1">I · Zaman Purba</a>
   </nav>
 </aside>
 
@@ -226,7 +209,7 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
   <!-- SEMUA 148 HALAMAN TEKS -->
   <section id="bacaweb">
     <div class="sh"><span class="roman">148</span><h2>Atlas Penuh — 148 Halaman</h2><span class="count" id="pageCountLabel">Memuat...</span></div>
-    <p class="lead">Teks tajam dalam HTML. Guna <strong>A+</strong> untuk besarkan tulisan, kotak carian untuk cari nama, atau taip nombor halaman.</p>
+    <p class="lead">Semua halaman bacaan dipaparkan dalam bentuk teks tajam.</p>
 
     <div class="reader-toolbar">
       <div class="reader-row">
@@ -243,7 +226,7 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
     </div>
 
     <div class="book-text" id="bookText">
-      <div class="book-loading">Memuatkan fail Atlas.txt (148 halaman)...</div>
+      <div class="book-loading">Memuatkan 148 halaman daripada Atlas.txt...</div>
     </div>
   </section>
 
@@ -273,28 +256,6 @@ footer .ft{color:var(--amber);font-family:Georgia,serif;font-size:.95rem;margin-
     <div class="poster-wrap">
       <img src="Poster.png" alt="Poster Epik Atlas Dunia PemuisiSenja">
       <div class="poster-glow"></div>
-    </div>
-  </section>
-
-  <div class="div"><span>✦</span></div>
-
-  <section id="tentang">
-    <div class="sh"><span class="roman">∞</span><h2>Tentang Atlas Ini</h2></div>
-    <p class="lead"><strong>Atlas Dunia PemuisiSenja</strong> — garis masa, watak, salasilah, alam, makhluk, pusaka, musuh dan kisah.</p>
-    <p class="lead">Dunia hikayat yang diceritakan <strong style="color:var(--amber2)">PemuisiSenja</strong>, daripada zaman makhluk purba sebelum raja-raja turun, hingga para waris di zaman menara mencakar langit.</p>
-  </section>
-
-  <div class="div"><span>✦</span></div>
-
-  <section id="kitab1">
-    <div class="sh"><span class="roman">I</span><h2>Zaman Purba</h2><span class="count">sebelum raja-raja turun</span></div>
-    <div class="era">
-      <h3>Huraian Zaman — 12 peristiwa</h3>
-      <p>Dunia PemuisiSenja bermula dengan makhluk, bukan dengan raja. Jentayu dicipta <em>"dari sejuk dan seimbang"</em>. Pada zaman Nabi Sulaiman, Garuda bersayap tujuh bersumpah menggagalkan perkahwinan putera Rom dengan puteri China, dan semua semberani kehilangan sayap kecuali seekor.</p>
-    </div>
-    <div class="event">
-      <div class="eh"><span class="en">1.1</span><span class="et">Awal kejadian</span></div>
-      <div class="eb">Jentayu dicipta <em>"dari sejuk dan seimbang"</em>, lambang sabar dan hikmah.</div>
     </div>
   </section>
 
@@ -331,8 +292,18 @@ const fontMinus = document.getElementById('fontMinus');
 const btnTheme = document.getElementById('btnTheme');
 const btnReset = document.getElementById('btnReset');
 
-let fontScale = 1;
+let fontScale = 1.05;
 const cardsData = [];
+
+function kemasTeks(t){
+  return (t || '')
+    .replace(/\r/g,'')
+    .replace(/[ \t]+/g,' ')
+    // cantum baris PDF jadi perenggan cantik macam screenshot
+    .replace(/([^\n])\n([^\n])/g,'$1 $2')
+    .replace(/\n{3,}/g,'\n\n')
+    .trim();
+}
 
 fetch('Atlas.txt')
   .then(res => {
@@ -347,11 +318,11 @@ fetch('Atlas.txt')
     if(parts.length >= 3){
       for(let i = 1; i < parts.length; i += 2){
         const num = parseInt(parts[i], 10) || pages.length + 1;
-        const text = (parts[i+1] || '').trim();
+        const text = kemasTeks(parts[i+1]);
         pages.push({ num, text });
       }
     } else {
-      pages = [{ num: 1, text: raw.trim() }];
+      pages = [{ num: 1, text: kemasTeks(raw) }];
     }
 
     pageCountLabel.textContent = pages.length + ' Halaman';
@@ -371,7 +342,7 @@ fetch('Atlas.txt')
   .catch(err => {
     console.error(err);
     pageCountLabel.textContent = '0 Halaman';
-    bookText.innerHTML = '<div class="book-loading">Gagal muat <strong>Atlas.txt</strong>. Pastikan fail <code>Atlas.txt</code> sudah di-upload ke dalam repo <code>Atlas</code>.</div>';
+    bookText.innerHTML = '<div class="book-loading">Gagal muat <strong>Atlas.txt</strong>. Pastikan fail <code>Atlas.txt</code> ada dalam repo.</div>';
   });
 
 searchBox.addEventListener('input', () => {
@@ -403,7 +374,7 @@ fontPlus.onclick = () => {
   document.documentElement.style.setProperty('--font-scale', fontScale);
 };
 fontMinus.onclick = () => {
-  fontScale = Math.max(0.75, +(fontScale - 0.1).toFixed(2));
+  fontScale = Math.max(0.8, +(fontScale - 0.1).toFixed(2));
   document.documentElement.style.setProperty('--font-scale', fontScale);
 };
 
